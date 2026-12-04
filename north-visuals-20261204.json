@@ -1,9 +1,23 @@
 {
   "project": "Reinvent RMIT North Precinct",
   "date": "2026-12-04",
-  "sequence": ["Five rotating renders", "Massing development GIF", "Scroll-controlled exploded axonometric", "Four-floor plan GIF"],
+  "sequence": [
+    "Five rotating renders",
+    "Massing development GIF",
+    "Scroll-controlled exploded axonometric",
+    "Four-floor plan GIF"
+  ],
   "media_method": "AI-assisted presentation derivatives of the original portfolio images, generated with built-in image_gen.",
   "exploded_interaction": "Six separate transparent image components translated vertically with scroll, with static reduced-motion fallback.",
-  "plans": "Ground, mezzanine, first and second floor plans cleaned in black and white and aligned to the same centre and footprint width.",
-  "source_status": "Original source drawings and renders preserved separately. AI presentation derivatives are not authoritative construction documents."
+  "plans": "Four coordinated top-view presentation renderings, with a 14.4-second looping GIF and 0.8-second dissolves. Ground uses pale sand paving, scattered community planting and low canal banks; mezzanine reveals the corrected ground with faded detail. First-floor colours and approved second floor retained.",
+  "source_status": "Original source drawings and renders preserved separately. AI presentation derivatives are not authoritative construction documents.",
+  "plan_animation": {
+    "file": "assets/north_floor_plans_rendered_20261204.gif",
+    "width": 1000,
+    "height": 1000,
+    "duration_ms": 14400,
+    "hold_ms": 2800,
+    "fade_ms": 800,
+    "frames": 36
+  }
 }

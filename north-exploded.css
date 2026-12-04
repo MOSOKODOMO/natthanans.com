@@ -63,9 +63,8 @@
 .north-plan-image{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
 .north-plan-controls{display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:14px}
 .north-plan-controls button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer}
-.north-plan-steps{display:flex;gap:3px}
-.north-plan-steps button{border-color:transparent}
-.north-plan-steps button[aria-pressed=true]{background:#242424;color:#fff}
 .north-plan-controls a{text-decoration:underline;text-underline-offset:4px}
 .north-plan-player figcaption{margin:24px auto 0;text-align:center}
-@media(max-width:700px){.north-page .project-nav{gap:20px}.north-plan-controls{gap:12px;font-size:12px}.north-plan-steps{order:-1;width:100%;justify-content:center}.north-plan-steps button{padding:8px 12px}.has-scroll-explode .north-explode-intro{display:none}.north-explode-copy h2{font-size:30px}}
+@media(max-width:700px){.north-page .project-nav{gap:20px}.north-plan-controls{gap:12px;font-size:12px}.has-scroll-explode .north-explode-intro{display:none}.north-explode-copy h2{font-size:30px}}
+
+.north-plan-controls button:hover,.north-plan-controls button:focus-visible{border-color:var(--ink)}
