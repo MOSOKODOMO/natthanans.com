@@ -55,3 +55,13 @@
 @media(prefers-reduced-motion:reduce){.cam-level-list li{transition:none}}
 
 @media(max-width:700px){.cam-explode.has-scroll-explode .cam-explode-intro{display:none}.cam-explode-copy h2{font-size:30px}}
+
+/* Two drawings visible together, with full uncropped image inspection. */
+.cam-drawings-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,64px)}
+.cam-drawings-grid figure{min-width:0}
+.cam-drawings-grid .drawing-button{height:clamp(420px,48vw,880px);padding:0;background:transparent}
+.cam-drawings-grid .drawing-button img{width:100%;height:100%;object-fit:contain}
+.cam-drawings-grid figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.cam-drawings-grid figcaption strong{font-size:15px;font-weight:400;color:var(--ink)}
+.cam-drawings-grid figcaption span{font-size:10px;text-align:right}
+@media(max-width:700px){.cam-drawings-grid{grid-template-columns:1fr;gap:36px}.cam-drawings-grid .drawing-button{height:auto}.cam-drawings-grid .drawing-button img{height:auto}.cam-drawings-grid figcaption{margin-top:16px;padding-top:12px}}
