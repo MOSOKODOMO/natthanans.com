@@ -1,0 +1,10 @@
+.nile-studies{background:#fff}
+.nile-studies .survey-stage{height:min(620px,calc((100vw - 2 * var(--gutter)) * .486))}
+.nile-ventilation .section-top,.nile-plans .section-top{max-width:1040px;margin:0 auto 36px}
+.nile-ventilation h2,.nile-plans h2{font-size:clamp(32px,3.2vw,46px)}
+.nile-ventilation .section-top p,.nile-plans .section-top p{font-size:13px;color:var(--muted)}
+.nile-ventilation figure{max-width:1040px;margin:auto}
+.nile-ventilation .gallery-button,.nile-ventilation img{display:block;width:100%;height:auto}
+.nile-plans{background:#f5f3ee}
+.nile-plan-player{max-width:1000px;margin:auto}
+.nile-plan-player img{display:block;width:100%;height:auto}

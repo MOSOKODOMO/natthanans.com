@@ -4,8 +4,9 @@
   const svg = section.querySelector('.movement-animation');
   const original = section.querySelector('.movement-original');
   const runners = [...section.querySelectorAll('.movement-runner')];
-  const trace = section.querySelector('.movement-trace');
+  const trace = section.querySelector('#urban-shoulder-contour');
   const footContour = section.querySelector('#urban-foot-contour');
+  const reveal = section.querySelector('#urban-people-fade');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const cellWidth = Number(svg.dataset.cellWidth);
   const cellHeight = Number(svg.dataset.cellHeight);
@@ -54,10 +55,12 @@
     const bounds = section.getBoundingClientRect();
     const progress = Math.max(0, Math.min(1, (innerHeight * .8 - bounds.top) / (innerHeight * .6)));
     revealedProgress = Math.max(revealedProgress, progress);
-    const count = 1 + Math.floor(revealedProgress * (runners.length - 1));
-    runners.forEach((runner, index) => runner.setAttribute('opacity', index < count ? '1' : '0'));
-    trace.style.strokeDashoffset = String(1 - revealedProgress);
-    svg.dataset.revealed = String(count);
+    // Only the mask moves. The clean background and the entire foreground
+    // remain aligned; a soft edge fades the people in from left to right.
+    const edge = 80 + revealedProgress * 1700;
+    reveal.setAttribute('x1', String(edge - 95));
+    reveal.setAttribute('x2', String(edge));
+    svg.dataset.revealProgress = revealedProgress.toFixed(4);
   }
   function requestRender() {
     if (!pending && visible && ready && !reduced.matches) pending = requestAnimationFrame(render);

@@ -20,6 +20,9 @@
   const frames = [...section.querySelectorAll('.rs-frame')];
   const n = frames.length;
   if (!n) return;
+  const wrap = value => ((value % n) + n) % n;
+  const selectedIndex = () => wrap(Math.round(cur ?? target));
+  const nearestPosition = index => target + ((index - wrap(target) + n * 1.5) % n - n / 2);
   section.style.setProperty('--frames', n);
   section.classList.add('is-active');
   if (n === 1) section.classList.add('is-single');
@@ -51,7 +54,7 @@
   stage.append(explore);
   let viewing = false;
   const openSelected = () => {
-   const index = clamp(Math.round(cur ?? target), 0, n - 1);
+   const index = selectedIndex();
    const image = frames[index].querySelector('.rs-image');
    const returnOffset = -section.getBoundingClientRect().top;
    stopExploring();
@@ -114,7 +117,7 @@
     let near, x, y, s, o, depth;
     if (geo.mobile) {
      // Vertical reel: renders stacked down the screen, the top one is main.
-     const d = i - p; // <0 above (leaving), >0 below (coming up)
+     const d = completed ? wrap(i - p + 1) - 1 : i - p;
      near = ease(clamp(1 - Math.abs(d), 0, 1));
      x = geo.heroX;
      y = geo.heroY + d * geo.reelGap;
@@ -144,8 +147,9 @@
     if (glows[i]) { glows[i].style.opacity = near.toFixed(3); glows[i].style.visibility = near < 0.01 ? 'hidden' : 'visible'; }
     if (caps[i]) caps[i].style.opacity = clamp(near * 2 - 1, 0, 1).toFixed(3);
    });
-   if (count) count.textContent = String(Math.round(p) + 1).padStart(2, '0');
-   if (bar) bar.style.transform = `scaleX(${n > 1 ? p / (n - 1) : 1})`;
+   const index = wrap(Math.round(p));
+   if (count) count.textContent = String(index + 1).padStart(2, '0');
+   if (bar) bar.style.transform = `scaleX(${n > 1 ? (completed ? index : p) / (n - 1) : 1})`;
   };
 
   const tick = now => {
@@ -156,7 +160,11 @@
    if (Math.abs(target - cur) < 0.0008) cur = target;
    render(cur);
    if (cur !== target) raf = requestAnimationFrame(tick);
-   else { running = false; last = 0; }
+   else {
+    // Keep the phase bounded without changing the ring's visible position.
+    if (completed) target = cur = wrap(target);
+    running = false; last = 0;
+   }
   };
   const animate = () => {
    if (!running) { running = true; raf = requestAnimationFrame(tick); }
@@ -214,7 +222,7 @@
   // A parked mouse must not reactivate a gallery scrolling underneath it.
   // Require actual pointer movement, a short dwell and the visible main image.
   const inCentre = (x, y, imageOnly = false) => {
-   const r = imageOnly ? frames[Math.round(cur)].querySelector('.rs-image').getBoundingClientRect() : stage.getBoundingClientRect();
+   const r = imageOnly ? frames[selectedIndex()].querySelector('.rs-image').getBoundingClientRect() : stage.getBoundingClientRect();
    const left = imageOnly ? r.left + r.width * .05 : r.left + geo.heroX - geo.heroW / 2;
    const right = imageOnly ? r.right - r.width * .05 : left + geo.heroW;
    const top = imageOnly ? r.top + r.height * .05 : r.top + geo.heroY - geo.heroH / 2;
@@ -225,7 +233,7 @@
    if (!completed || e.pointerType !== 'mouse') return;
    const moved = point ? Math.hypot(e.clientX - point.x, e.clientY - point.y) : Math.hypot(e.movementX, e.movementY);
    point = { x: e.clientX, y: e.clientY };
-   if (!inCentre(point.x, point.y, !exploring)) {
+   if (!inCentre(point.x, point.y)) {
     if (exploring !== 'control') stopExploring();
     return;
    }
@@ -234,7 +242,7 @@
    if (pointerDistance < 8 || hoverTimer) return;
    hoverTimer = setTimeout(() => {
     hoverTimer = 0;
-    if (point && inCentre(point.x, point.y, true)) startExploring('pointer');
+    if (point && inCentre(point.x, point.y)) startExploring('pointer');
    }, 220);
   }, { passive: true });
   stage.addEventListener('pointerleave', () => { point = null; stopExploring(); });
@@ -242,10 +250,11 @@
    if (!completed || !exploring || e.ctrlKey || !inCentre(e.clientX, e.clientY)) return;
    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? geo.H : 1;
    const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-   const next = clamp(target + delta * unit / geo.step, 0, n - 1);
-   if (next === target) { stopExploring(); return; } // allow native exit at either end
+   if (!delta) return;
    e.preventDefault();
-   target = next;
+   // Continuous phase crosses last/first in either direction without reversing
+   // through the whole gallery. Leaving the centre still releases page scroll.
+   target += delta * unit / geo.step;
    animate();
   }, { passive: false });
   explore.addEventListener('click', () => exploring ? stopExploring() : startExploring('control'));
@@ -253,10 +262,10 @@
    let next;
    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = Math.round(target) - 1;
    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = Math.round(target) + 1;
-   else if (e.key === 'Home') next = 0;
-   else if (e.key === 'End') next = n - 1;
+   else if (e.key === 'Home') next = nearestPosition(0);
+   else if (e.key === 'End') next = nearestPosition(n - 1);
    else return;
-   e.preventDefault(); startExploring('control'); target = clamp(next, 0, n - 1); animate();
+   e.preventDefault(); startExploring('control'); target = next; animate();
   });
   explore.addEventListener('blur', stopExploring);
   window.addEventListener('keydown', e => { if (e.key === 'Escape') stopExploring(); });
@@ -270,7 +279,7 @@
    touchStart = null;
    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
     suppressImageClickUntil = Date.now() + 400;
-    startExploring('control'); target = clamp(Math.round(target) + (dx < 0 ? 1 : -1), 0, n - 1); animate();
+    startExploring('control'); target = Math.round(target) + (dx < 0 ? 1 : -1); animate();
    }
   }, { passive: true });
 
@@ -289,7 +298,7 @@
      if (e.target === f.querySelector('.rs-image')) openSelected();
      return;
     }
-    if (completed) { startExploring('control'); target = i; animate(); return; }
+    if (completed) { startExploring('control'); target = nearestPosition(i); animate(); return; }
     if (!geo) return;
     const top = section.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top + i * geo.step, behavior: reduce.matches ? 'instant' : 'smooth' });
