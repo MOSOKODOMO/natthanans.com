@@ -1,0 +1,6 @@
+.community-page .community-final-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.community-page .community-final-grid>figure{margin:0;min-width:0}
+.community-page .community-final-grid .drawing-button{display:block;width:100%}
+.community-page .community-final-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:transparent}
+.community-page .community-final-grid h3{font-size:clamp(18px,1.6vw,24px)}
+@media(max-width:800px){.community-page .community-final-grid{grid-template-columns:1fr;gap:40px}}
