@@ -614,16 +614,6 @@
     "request": "Replace the section GIF with the same equal-height sliding style as the survey gallery.",
     "images": [
       {
-        "source": "assets/16_forest_1/All Resources/section001_future_section_original.png",
-        "file": "assets/forest_section_drawing_01_20261204.webp",
-        "title": "Future section",
-        "width": 760,
-        "height": 756,
-        "source_sha256": "58ca15e7af593eb93ec879f88f1350193c852228ce7452daded7f25ace66f423",
-        "web_sha256": "17e20da82602d44005e273f73f98973b82069dfee469fd61a9f8c3b664e1b7d9",
-        "decoded_rgb_identical": true
-      },
-      {
         "source": "assets/16_forest_1/All Resources/plan001_camp_plan_original.png",
         "file": "assets/forest_section_drawing_02_20261204.webp",
         "title": "Camp section 01",
@@ -662,6 +652,16 @@
         "source_sha256": "f37ffcd4264ef9610903af25c5ec71e61d233fbe8cbd1f3ebab587b885eba60e",
         "web_sha256": "b87f7924e1e1344baf03bb4f27010b7cc7db0aaf7218daf38599e88000744184",
         "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/section001_future_section_original.png",
+        "file": "assets/forest_section_drawing_01_20261204.webp",
+        "title": "Future section",
+        "width": 760,
+        "height": 756,
+        "source_sha256": "58ca15e7af593eb93ec879f88f1350193c852228ce7452daded7f25ace66f423",
+        "web_sha256": "17e20da82602d44005e273f73f98973b82069dfee469fd61a9f8c3b664e1b7d9",
+        "decoded_rgb_identical": true
       }
     ],
     "placement": "After survey photographs and before labelled campsite plan",
@@ -673,7 +673,8 @@
       "Click to enlarge"
     ],
     "method": "Native-size pixel-identical lossless WebP from each original drawing. Natural proportions retained; no image edits or generated content.",
-    "presentation": "Large section drawings retained: 620 CSS pixels high on desktop (Camp section 01 is about 741 pixels wide, matching the former GIF drawing at 740 x 619), scaled proportionally on mobile. Neighbouring drawings visible at the sides."
+    "presentation": "Large section drawings retained: 620 CSS pixels high on desktop (Camp section 01 is about 741 pixels wide, matching the former GIF drawing at 740 x 619), scaled proportionally on mobile. Neighbouring drawings visible at the sides.",
+    "order": "Camp section 01, Camp section 02, Camp section 03, Camp section 04, Future section."
   },
   "project_navigation": "Large next-project block removed. Translucent white previous/next edge arrows show only after the final labelled plan is reached, with hover/focus or touch preview cards."
 }
