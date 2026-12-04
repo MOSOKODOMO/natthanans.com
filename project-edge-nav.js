@@ -43,6 +43,8 @@
  const update = () => {
   pending = false;
   const reached = last.getBoundingClientRect().top <= innerHeight * .75;
+  const localNav = document.querySelector('.project-nav');
+  nav.style.setProperty('--edge-top', `${Math.max(0, localNav?.getBoundingClientRect().bottom || 0)}px`);
   if (!reached) items.forEach(close);
   nav.hidden = !reached;
  };
