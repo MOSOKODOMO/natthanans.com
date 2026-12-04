@@ -27,7 +27,11 @@
    list[i].classList.toggle('is-lifting',i<4&&local>0&&local<.96);
   });
   const maxScale=Math.min(visual.clientWidth*.96/1200,(visual.clientHeight-40)/1016);
-  const scale=Math.min(maxScale,(visual.clientHeight-40)/(3261-highest));
+  // Hold the camera scale at the user's 26% reference. Layers continue
+  // rising past the top of the viewport instead of shrinking to fit them all.
+  const holdProgress=.26;
+  const holdHighest=closed[0]+(open[0]-closed[0])*ease(clamp(holdProgress/.46));
+  const scale=Math.min(maxScale,(visual.clientHeight-40)/(3261-Math.max(highest,holdHighest)));
   canvas.style.transform=`scale(${scale.toFixed(5)})`;
   const percent=Math.round(p*100);
   range.value=percent;output.value=percent+'%';

@@ -65,3 +65,10 @@
 .cam-drawings-grid figcaption strong{font-size:15px;font-weight:400;color:var(--ink)}
 .cam-drawings-grid figcaption span{font-size:10px;text-align:right}
 @media(max-width:700px){.cam-drawings-grid{grid-template-columns:1fr;gap:36px}.cam-drawings-grid .drawing-button{height:auto}.cam-drawings-grid .drawing-button img{height:auto}.cam-drawings-grid figcaption{margin-top:16px;padding-top:12px}}
+
+/* Earlier Middle Brighton proposal in the shared horizontal image strip. */
+.cam-middle-brighton{background:#fff;scroll-margin-top:75px}
+.cam-middle-brighton .section-top{max-width:1200px}
+.cam-middle-brighton .section-top>p{max-width:34ch;flex-shrink:0}
+.cam-middle-brighton .survey-stage{height:clamp(260px,38vw,620px)}
+@media(max-width:700px){.cam-middle-brighton .survey-stage{height:50vw}.cam-middle-brighton .section-top>p{max-width:none}}
