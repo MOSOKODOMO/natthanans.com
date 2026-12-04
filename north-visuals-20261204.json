@@ -1,0 +1,9 @@
+{
+  "project": "Reinvent RMIT North Precinct",
+  "date": "2026-12-04",
+  "sequence": ["Five rotating renders", "Massing development GIF", "Scroll-controlled exploded axonometric", "Four-floor plan GIF"],
+  "media_method": "AI-assisted presentation derivatives of the original portfolio images, generated with built-in image_gen.",
+  "exploded_interaction": "Six separate transparent image components translated vertically with scroll, with static reduced-motion fallback.",
+  "plans": "Ground, mezzanine, first and second floor plans cleaned in black and white and aligned to the same centre and footprint width.",
+  "source_status": "Original source drawings and renders preserved separately. AI presentation derivatives are not authoritative construction documents."
+}

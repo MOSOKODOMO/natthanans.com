@@ -1,0 +1,71 @@
+.north-page{--north-rust:#9a634b;--north-sage:#76846b}
+.north-page .project-nav a:hover,.north-page .north-massing .eyebrow{color:var(--north-rust)}
+.north-page #massing{scroll-margin-top:60px;background:#f5f3ee;border-bottom:1px solid var(--line)}
+.north-page .north-massing-screen{overflow:hidden}
+.north-page .north-massing-player{max-width:1100px}
+.north-explode{--north-nav-height:60px;background:#f5f3ee;position:relative;scroll-margin-top:60px}
+.north-explode-pin{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:clamp(28px,6vw,110px);padding:50px var(--gutter);max-width:1700px;margin:auto;align-items:center}
+.north-explode-copy{position:relative;z-index:2}
+.north-explode-copy .eyebrow{color:var(--north-rust);font-size:12px;letter-spacing:.1em}
+.north-explode-copy h2{font-size:clamp(32px,3.4vw,56px);line-height:1.08;letter-spacing:-.045em;margin:22px 0}
+.north-explode-intro{font-size:16px;line-height:1.65;max-width:32ch;color:var(--muted)}
+.north-level-list{list-style:none;margin:32px 0;padding:0}
+.north-level-list li{font-size:14px;padding:10px 0;border-bottom:1px solid #d8d4cb;color:#777a70;transition:color .2s}
+.north-level-list li span{font-size:11px;font-variant-numeric:tabular-nums;display:inline-block;width:32px;color:#9b9b90}
+.north-level-list li.is-lifting{color:var(--north-rust)}
+.north-level-list li.is-revealed{color:#383e33}
+.north-level-list li.is-revealed span{color:var(--north-sage)}
+.north-explode-controls{display:none;margin-top:28px}
+.north-explode-controls label{display:flex;justify-content:space-between;font-size:12px}
+.north-explode-controls output{font-variant-numeric:tabular-nums}
+.north-explode-controls input{display:block;width:100%;margin:10px 0;height:24px;accent-color:var(--north-rust);cursor:ew-resize}
+.north-range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.north-explode-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:13px}
+.north-explode-links button{border:0;border-bottom:1px solid currentColor;padding:5px 0;background:none;font:inherit;color:inherit;cursor:pointer}
+.north-explode-links a{padding:8px 0}
+.north-explode-links button:hover,.north-explode-links a:hover{color:var(--north-rust)}
+.north-explode-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:22px;max-width:36ch}
+.north-explode-visual{position:relative;min-width:0}
+.north-explode-static{display:block;width:min(100%,420px);height:auto;margin:auto}
+.north-explode-canvas{display:none}
+.has-scroll-explode{height:460svh}
+.has-scroll-explode .north-explode-pin{position:sticky;top:var(--north-nav-height);height:calc(100svh - var(--north-nav-height));padding-top:20px;padding-bottom:20px;overflow:hidden}
+.has-scroll-explode .north-explode-visual{height:100%;min-height:0;overflow:hidden}
+.has-scroll-explode .north-explode-static{display:none}
+.has-scroll-explode .north-explode-controls{display:block}
+.has-scroll-explode .north-explode-canvas{display:block;position:absolute;width:724px;height:2172px;left:50%;margin-left:-362px;bottom:16px;transform-origin:50% 100%;will-change:transform}
+.north-explode-layer{position:absolute;top:0;left:0;display:block;width:724px;max-width:none;height:auto;will-change:transform;pointer-events:none}
+.north-page button:focus-visible,.north-page input:focus-visible,.north-page a:focus-visible{outline:2px solid var(--north-rust);outline-offset:5px}
+@media(min-width:701px) and (max-height:780px){.north-explode-copy h2{font-size:36px;margin:16px 0}.north-level-list{margin:18px 0}.north-level-list li{padding:7px 0}.north-explode-controls{margin-top:18px}.north-explode-links{margin-top:18px}.north-explode-note{margin-top:14px}.north-explode-intro{font-size:14px}}
+@media(max-width:700px){
+ .north-explode-pin{grid-template-columns:1fr;gap:20px;padding:40px var(--gutter)}
+ .north-explode-copy h2{font-size:34px;margin:12px 0;letter-spacing:-.035em}
+ .north-explode-copy h2 br{display:none}
+ .north-explode-intro{font-size:14px;max-width:44ch;line-height:1.5}
+ .north-level-list{display:none}
+ .north-explode-controls{margin-top:12px}
+ .north-explode-links{margin-top:14px;gap:24px;font-size:12px}
+ .north-explode-note{font-size:10px;margin-top:10px;max-width:none}
+ .north-explode-copy .eyebrow{font-size:10px}
+ .has-scroll-explode{height:400svh}
+ .has-scroll-explode .north-explode-pin{grid-template-rows:auto minmax(0,1fr);gap:8px;padding-top:18px;padding-bottom:8px}
+ .has-scroll-explode .north-explode-copy{display:grid;grid-template-columns:1fr auto;column-gap:18px}
+ .has-scroll-explode .north-explode-copy>.eyebrow,.has-scroll-explode .north-explode-copy>h2,.has-scroll-explode .north-explode-copy>.north-explode-intro,.has-scroll-explode .north-explode-controls{grid-column:1/-1}
+ .has-scroll-explode .north-explode-note{grid-column:1/-1}
+ .has-scroll-explode .north-explode-links{grid-column:1/-1}
+ .north-explode-static{width:min(100%,350px)}
+}
+@media(max-height:620px) and (max-width:700px){.has-scroll-explode .north-explode-intro,.has-scroll-explode .north-explode-note{display:none}.north-explode-copy h2{font-size:26px;margin:8px 0}.north-explode-controls{margin-top:4px}.north-explode-links{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.north-level-list li{transition:none}}
+.north-plans{background:#fff;scroll-margin-top:60px}
+.north-plans .eyebrow{color:var(--north-rust)}
+.north-plan-player{max-width:1100px;margin:0 auto}
+.north-plan-image{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
+.north-plan-controls{display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.north-plan-controls button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer}
+.north-plan-steps{display:flex;gap:3px}
+.north-plan-steps button{border-color:transparent}
+.north-plan-steps button[aria-pressed=true]{background:#242424;color:#fff}
+.north-plan-controls a{text-decoration:underline;text-underline-offset:4px}
+.north-plan-player figcaption{margin:24px auto 0;text-align:center}
+@media(max-width:700px){.north-page .project-nav{gap:20px}.north-plan-controls{gap:12px;font-size:12px}.north-plan-steps{order:-1;width:100%;justify-content:center}.north-plan-steps button{padding:8px 12px}.has-scroll-explode .north-explode-intro{display:none}.north-explode-copy h2{font-size:30px}}
