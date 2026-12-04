@@ -16,3 +16,18 @@
  .urban-original-gallery figcaption span{display:block;text-align:left;margin-top:8px;max-width:none}
  .urban-original-gallery .zoom-label{position:static;display:block;opacity:1;padding:10px;border:0;border-bottom:1px solid var(--line)}
 }
+
+/* Original research boards, with the same manual sliding controls as the survey. */
+.urban-page .urban-studies{background:#fff}
+.urban-page .urban-studies .survey-stage{height:min(620px,calc((100vw - 2 * var(--gutter)) * .707))}
+.urban-page .forest-survey .survey-footer{width:min(640px,calc(100vw - 112px))}
+
+.urban-page .urban-proposal .survey-stage{height:min(620px,calc((100vw - 2 * var(--gutter)) * .488))}
+
+.urban-page .urban-movement{background:#000}
+.urban-page .urban-movement .gallery-button,.urban-page .urban-movement img{display:block;width:100%;height:auto;margin:0;padding:0}
+.urban-page .urban-movement .movement-animation{display:block;width:100%;height:auto}
+.urban-page .urban-movement [hidden]{display:none!important}
+.urban-page .urban-movement .movement-trace{fill:none;stroke:#c34f42;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.72;pointer-events:none}
+.urban-page .urban-movement .movement-view{overflow:hidden;background:#000;border:0;cursor:zoom-in}
+.urban-page .urban-movement .movement-view:focus-visible{outline:2px solid #c34f42;outline-offset:-3px}
