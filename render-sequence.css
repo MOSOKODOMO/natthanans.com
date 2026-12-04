@@ -66,3 +66,13 @@
 @media(prefers-reduced-motion:reduce){
  .is-active .rs-hint::after{animation:none}
 }
+
+/* Returning visitors pass a single, unpinned screen. Exploration never adds
+   the long scroll space back; only a fresh project visit resets that journey. */
+.render-sequence.is-active.is-complete{height:100vh;height:100svh}
+.is-complete .rs-stage{position:relative;touch-action:pan-y}
+.is-complete .rs-hint{display:none}
+.rs-explore[hidden]{display:none}
+.rs-explore{position:absolute;z-index:73;left:50%;top:clamp(16px,3vh,28px);transform:translateX(-50%);padding:9px 14px;border:1px solid rgba(245,243,238,.35);border-radius:999px;color:var(--paper);background:rgba(36,36,36,.35);font-size:12px;letter-spacing:.03em;white-space:nowrap}
+.rs-explore:hover,.rs-explore:focus-visible,.is-exploring .rs-explore{background:rgba(36,36,36,.65);border-color:rgba(245,243,238,.7)}
+@media(max-width:700px){.rs-explore{left:var(--gutter);transform:none;font-size:11px;padding:8px 10px}}
