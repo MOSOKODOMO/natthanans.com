@@ -1,0 +1,20 @@
+.visitor-sections{background:#fff;scroll-margin-top:75px}
+.visitor-sections .section-top,.visitor-plans .section-top{max-width:1200px;margin:0 auto 42px}
+.visitor-sections .section-top p,.visitor-plans .section-top p{font-size:14px;color:var(--muted)}
+.visitor-sections .survey-stage{height:clamp(280px,36vw,570px)}
+.visitor-plans{background:var(--paper)}
+.visitor-plan-player{max-width:1200px;margin:auto}
+.visitor-plan-open{display:block;width:100%;padding:0;aspect-ratio:1200/890;cursor:zoom-in}
+.visitor-plan-open img{width:100%;height:100%;object-fit:contain}
+.visitor-plan-controls{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:20px 0}
+.visitor-plan-controls button,.visitor-plan-controls a{font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+.visitor-plan-controls button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.visitor-plan-levels{display:flex;gap:22px;flex-wrap:wrap}
+.visitor-plan-player>.caption{font-size:11px;max-width:none}
+@media(max-width:700px){
+.visitor-sections .survey-stage{height:58vw}
+.visitor-sections .section-top,.visitor-plans .section-top{margin-bottom:28px}
+.visitor-plan-controls{gap:12px;margin:12px 0}
+.visitor-plan-levels{order:3;width:100%;gap:12px;justify-content:space-between}
+.visitor-plan-controls button,.visitor-plan-controls a{font-size:11px}
+}
