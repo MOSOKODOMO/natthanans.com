@@ -2,21 +2,7 @@
   "date": "2026-12-04",
   "project": "Forest Restoration / Part I",
   "request": "Add the six user-selected original images to the opening scroll viewer.",
-  "retained_lead": "assets/forest_camp.webp",
   "ordered_additions": [
-    {
-      "source": "assets/17_forest_2/All Resources/diagram007_elfin_research_03_original.png",
-      "file": "assets/forest_bryophyte_routes_20261204.webp",
-      "title": "Bryophyte forest routes",
-      "caption": "Original terrain and ecology study",
-      "alt": "Bryophyte Forest Project terrain map with trekking routes, campsites, seasonal studies and a landscape section",
-      "width": 1534,
-      "height": 1530,
-      "source_sha256": "a3e39dd8647c9ce6652dc5ad113e966c3b165ff1189fca4e7be9e0b5ce517d88",
-      "web_sha256": "d10131819d9530bda62d7b6f05332df5965714ad2a9b12ae1c936e8779673244",
-      "bytes": 1675622,
-      "decoded_rgb_identical": true
-    },
     {
       "source": "assets/17_forest_2/All Resources/diagram009_field_history_02_original.png",
       "file": "assets/forest_field_history_20261204.webp",
@@ -41,19 +27,6 @@
       "source_sha256": "8878102e60c7542243585a1433052d5d4a8b44de5d80f3d076ada0205b29633e",
       "web_sha256": "979a9764dc0b5e346712ab634a4d9129ad048fc1e8d65ad8a9096e3f4f514a4c",
       "bytes": 245204,
-      "decoded_rgb_identical": true
-    },
-    {
-      "source": "assets/16_forest_1/All Resources/diagram003_field_research_03_original.png",
-      "file": "assets/forest_ecology_20261204.webp",
-      "title": "Life in the forest",
-      "caption": "Original ecological study",
-      "alt": "Forest ecology collage showing terrain, trees, elephants, rocks and people",
-      "width": 760,
-      "height": 755,
-      "source_sha256": "1165ff81b83212014db4015884e43838bd006f62384560cd8bb9ff81d742be92",
-      "web_sha256": "95960061ddd832b7e3c7f52fece9a53943551740fd6abb8274636ac42ed83b45",
-      "bytes": 448904,
       "decoded_rgb_identical": true
     },
     {
@@ -83,8 +56,8 @@
       "decoded_rgb_identical": true
     }
   ],
-  "method": "Native-size lossless sRGB WebP copies; decoded RGB verified identical to each source. No AI generation, cropping, retouching or restyling.",
-  "preservation": "All twenty-two supplied source files retained unchanged, including superseded opening images. Shared scripts/styles and other project pages unchanged. The two user-marked legacy Drawing room and Spatial experience sections and their navigation links have been removed.",
+  "method": "Original images remain native-size lossless copies. Two new source-based AI-assisted renders are separately recorded under rendered_assets.",
+  "preservation": "Original sources, all previous image assets, other project pages and shared scripts/styles preserved. Four marked legacy sections and two marked opening images removed from visible presentation only.",
   "responsive_derivative": {
     "source": "assets/forest_terrain_trails_20261204.webp",
     "file": "assets/forest_terrain_trails_screen_20261204.webp",
@@ -96,7 +69,7 @@
   },
   "survey": {
     "request": "Eight user-selected survey photographs, including five explicitly selected from the Forest Part II source folder, presented in Forest Part I after the opening viewer.",
-    "placement": "First content section after the opening viewer; before Overview.",
+    "placement": "First content section after opening viewer, followed by the section GIF and final labelled plan.",
     "images": [
       {
         "source": "assets/16_forest_1/All Resources/perspective002_field_photo_original.png",
@@ -202,7 +175,8 @@
       "Draggable range bar with keyboard arrows",
       "Click centre photo to inspect"
     ],
-    "method": "Native-size lossless sRGB WebPs with decoded RGB equality checks; no cropping or retouching."
+    "method": "Native-size lossless sRGB WebPs with decoded RGB equality checks; no cropping or retouching.",
+    "presentation": "All eight photos arranged as a continuous horizontal carousel at one shared height, preserving natural aspect ratios. Landscape photos become wider. No image files cropped or altered. Slider, arrows, swipe and image inspection retained."
   },
   "section_animation": {
     "request": "Combine five supplied sections in the supplied order into a GIF, immediately after the survey photographs.",
@@ -528,18 +502,111 @@
       "opening_position": 2
     }
   ],
-  "latest_request": "User numbered three opening images for replacement: 1 regional map -> field-history map; 2 mines/parks map -> forest climate study; 3 campsite board -> Bryophyte terrain/routes study. Seven opening images retained overall.",
+  "latest_request": "New extracted/rerendered perspective first, remove Bryophyte routes and ecology collage, label campsite plan Level 3 / Level 2 / Level 1 at user-marked positions and add it as the last project section.",
   "removed_sections": {
     "date": "2026-12-04",
-    "request": "Remove the marked Drawing room and Spatial experience sections from the Forest project page.",
+    "request": "User removed all four marked legacy content sections across two follow-ups.",
     "sections": [
       "drawings",
-      "experience"
+      "experience",
+      "overview",
+      "design"
     ],
     "navigation_links_removed": [
       "Drawings",
-      "Experience"
+      "Experience",
+      "Overview",
+      "Design"
     ],
-    "preservation": "Opening viewer, eight-photo survey, animated campsite sections, Overview, Design, next-project link and footer retained. All image assets and originals remain archived."
+    "preservation": "Opening viewer, eight-photo survey, animated campsite sections, next-project link and footer retained. All image assets and originals archived."
+  },
+  "removed_opening_images": [
+    {
+      "source": "assets/17_forest_2/All Resources/diagram007_elfin_research_03_original.png",
+      "file": "assets/forest_bryophyte_routes_20261204.webp",
+      "title": "Bryophyte forest routes",
+      "caption": "Original terrain and ecology study",
+      "alt": "Bryophyte Forest Project terrain map with trekking routes, campsites, seasonal studies and a landscape section",
+      "width": 1534,
+      "height": 1530,
+      "source_sha256": "a3e39dd8647c9ce6652dc5ad113e966c3b165ff1189fca4e7be9e0b5ce517d88",
+      "web_sha256": "d10131819d9530bda62d7b6f05332df5965714ad2a9b12ae1c936e8779673244",
+      "bytes": 1675622,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/16_forest_1/All Resources/diagram003_field_research_03_original.png",
+      "file": "assets/forest_ecology_20261204.webp",
+      "title": "Life in the forest",
+      "caption": "Original ecological study",
+      "alt": "Forest ecology collage showing terrain, trees, elephants, rocks and people",
+      "width": 760,
+      "height": 755,
+      "source_sha256": "1165ff81b83212014db4015884e43838bd006f62384560cd8bb9ff81d742be92",
+      "web_sha256": "95960061ddd832b7e3c7f52fece9a53943551740fd6abb8274636ac42ed83b45",
+      "bytes": 448904,
+      "decoded_rgb_identical": true
+    }
+  ],
+  "previous_lead": "assets/forest_camp.webp",
+  "lead": {
+    "source": "assets/16_forest_1/camp_renders_2026_12_04/forest_camp_perspective_ai_native.png",
+    "file": "assets/forest_camp_perspective_render_20261204.webp",
+    "width": 1672,
+    "height": 941,
+    "source_sha256": "2f68e5913da9a1a86a27983e6d21caeccd01ac35ebf3cdb780455f576931e6e2",
+    "web_sha256": "7de5b63a35eb2cbd71252e4e83da77dfc0c5553ec48f84781183bc957cc613a8",
+    "decoded_rgb_identical": true,
+    "method": "Native-size lossless WebP from built-in image_gen source-based presentation render. No further image editing."
+  },
+  "retained_night_image": "assets/forest_camp.webp",
+  "opening_order": [
+    "assets/forest_camp_perspective_render_20261204.webp",
+    "assets/forest_camp.webp",
+    "assets/forest_field_history_20261204.webp",
+    "assets/forest_climate_research_20261204.webp",
+    "assets/forest_terrain_trails_20261204.webp",
+    "assets/forest_regrowth_20261204.webp"
+  ],
+  "rendered_assets": [
+    {
+      "source": "assets/16_forest_1/camp_renders_2026_12_04/forest_camp_plan_ai_native.png",
+      "file": "assets/forest_camp_plan_render_20261204.webp",
+      "width": 1254,
+      "height": 1254,
+      "source_sha256": "b78f6c87e627fdcf01cdd41ce99e78d3d988a9ba606c315ebaa08b8f453be69c",
+      "web_sha256": "b755bc5016655d814c5598cbc55400ef409aab206ffc9d6784d7e70e1ef75343",
+      "decoded_rgb_identical": true,
+      "method": "Native-size lossless WebP from built-in image_gen source-based presentation render. No further image editing."
+    },
+    {
+      "source": "assets/16_forest_1/camp_renders_2026_12_04/forest_camp_perspective_ai_native.png",
+      "file": "assets/forest_camp_perspective_render_20261204.webp",
+      "width": 1672,
+      "height": 941,
+      "source_sha256": "2f68e5913da9a1a86a27983e6d21caeccd01ac35ebf3cdb780455f576931e6e2",
+      "web_sha256": "7de5b63a35eb2cbd71252e4e83da77dfc0c5553ec48f84781183bc957cc613a8",
+      "decoded_rgb_identical": true,
+      "method": "Native-size lossless WebP from built-in image_gen source-based presentation render. No further image editing."
+    }
+  ],
+  "final_plan": {
+    "file": "assets/forest_camp_plan_render_20261204.webp",
+    "placement": "After the automatic section GIF and before next-project navigation",
+    "labels": [
+      {
+        "text": "Level 3",
+        "top_percent": 9
+      },
+      {
+        "text": "Level 2",
+        "top_percent": 36
+      },
+      {
+        "text": "Level 1",
+        "top_percent": 57
+      }
+    ],
+    "label_method": "Responsive HTML text beside the image, preserving all rendered pixels and remaining sharp at every screen size."
   }
 }

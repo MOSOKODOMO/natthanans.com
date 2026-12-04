@@ -1,15 +1,13 @@
-/* A compact photo carousel, scoped to the Forest field survey. */
+/* Equal-height photographs in a continuous, full-width survey strip. */
 .forest-survey{overflow:hidden;border-bottom:1px solid var(--line)}
 .forest-survey .section-top{max-width:1040px;margin:0 auto 36px}
 .forest-survey h2{font-size:clamp(32px,3.2vw,46px)}
 .forest-survey .section-top p{font-size:13px;color:var(--muted)}
-.survey-stage{position:relative;max-width:1040px;margin:auto;height:clamp(290px,30vw,400px);perspective:1600px;touch-action:pan-y}
-.survey-card{position:absolute;left:30%;width:40%;height:100%;margin:0;opacity:0;pointer-events:none;transform:scale(.8);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s}
-.survey-card.is-current{opacity:1;z-index:3;transform:none;pointer-events:auto}
-.survey-card.is-prev{opacity:.65;z-index:1;transform:translateX(-108%) rotateY(28deg) scale(.84);transform-origin:right center;pointer-events:auto}
-.survey-card.is-next{opacity:.65;z-index:1;transform:translateX(108%) rotateY(-28deg) scale(.84);transform-origin:left center;pointer-events:auto}
+.survey-stage{position:relative;width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter));height:clamp(240px,23vw,360px);touch-action:pan-y;--survey-gap:clamp(14px,1.8vw,28px)}
+.survey-card{position:absolute;left:0;top:0;width:auto;height:100%;margin:0;opacity:1;transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform}
+.survey-card.is-current{z-index:2}
 .survey-open{display:flex;width:100%;height:100%;padding:0;align-items:center;justify-content:center}
-.survey-open img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.survey-open img{width:auto;height:100%;max-width:none;max-height:none;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .survey-card.is-current .survey-open:hover img{box-shadow:0 8px 28px #24242416}
 .survey-footer{max-width:640px;margin:28px auto 0}
 .survey-caption-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -29,10 +27,7 @@
 @media(max-width:700px){
  .forest-survey .section-top{margin-bottom:28px}
  .forest-survey .section-top p{margin-top:12px}
- .survey-stage{height:clamp(235px,65vw,330px)}
- .survey-card{width:72%;left:14%}
- .survey-card.is-prev{transform:translateX(-105%) rotateY(24deg) scale(.85)}
- .survey-card.is-next{transform:translateX(105%) rotateY(-24deg) scale(.85)}
+ .survey-stage{height:clamp(130px,42vw,220px)}
  .survey-footer{margin-top:22px}
  .survey-caption-row{display:block}
  .survey-controls{justify-content:space-between;margin-top:12px}
@@ -44,4 +39,17 @@
 .forest-sections h2{font-size:clamp(32px,3.2vw,46px)}
 .forest-sections figure{max-width:800px;margin:0 auto}
 .forest-sections img{width:100%;height:auto;object-fit:contain}
+.forest-plan{background:#fff;border-top:1px solid var(--line)}
+.forest-plan .section-top{max-width:1040px;margin:0 auto 36px}
+.forest-plan h2{font-size:clamp(32px,3.2vw,46px)}
+.forest-plan-figure{max-width:1040px;margin:0 auto}
+.forest-plan-drawing{position:relative;padding-right:96px}
+.forest-plan-drawing img{display:block;width:100%;height:auto}
+.forest-plan-level{position:absolute;right:0;width:80px;transform:translateY(-50%);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.forest-plan-level:before{content:"";position:absolute;left:-28px;top:50%;width:18px;height:1px;background:var(--ink)}
+.forest-plan-level.level-3{top:9%}
+.forest-plan-level.level-2{top:36%}
+.forest-plan-level.level-1{top:57%}
+.forest-plan-figure figcaption{margin-top:18px;font-size:11px;color:var(--muted)}
+@media(max-width:700px){.forest-plan-drawing{padding-right:68px}.forest-plan-level{width:56px;font-size:10px;letter-spacing:.04em}.forest-plan-level:before{left:-20px;width:12px}}
 @media(max-width:700px){.project-nav{gap:22px;justify-content:flex-start;overflow-x:auto;white-space:nowrap}.project-nav a{flex:none}}
