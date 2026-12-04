@@ -84,7 +84,7 @@
     }
   ],
   "method": "Native-size lossless sRGB WebP copies; decoded RGB verified identical to each source. No AI generation, cropping, retouching or restyling.",
-  "preservation": "All twenty-two supplied source files retained unchanged, including the three superseded opening images. Survey carousel, section GIF, existing content from Overview onward and shared scripts/styles unchanged.",
+  "preservation": "All twenty-two supplied source files retained unchanged, including superseded opening images. Shared scripts/styles and other project pages unchanged. The two user-marked legacy Drawing room and Spatial experience sections and their navigation links have been removed.",
   "responsive_derivative": {
     "source": "assets/forest_terrain_trails_20261204.webp",
     "file": "assets/forest_terrain_trails_screen_20261204.webp",
@@ -528,5 +528,18 @@
       "opening_position": 2
     }
   ],
-  "latest_request": "User numbered three opening images for replacement: 1 regional map -> field-history map; 2 mines/parks map -> forest climate study; 3 campsite board -> Bryophyte terrain/routes study. Seven opening images retained overall."
+  "latest_request": "User numbered three opening images for replacement: 1 regional map -> field-history map; 2 mines/parks map -> forest climate study; 3 campsite board -> Bryophyte terrain/routes study. Seven opening images retained overall.",
+  "removed_sections": {
+    "date": "2026-12-04",
+    "request": "Remove the marked Drawing room and Spatial experience sections from the Forest project page.",
+    "sections": [
+      "drawings",
+      "experience"
+    ],
+    "navigation_links_removed": [
+      "Drawings",
+      "Experience"
+    ],
+    "preservation": "Opening viewer, eight-photo survey, animated campsite sections, Overview, Design, next-project link and footer retained. All image assets and originals remain archived."
+  }
 }
