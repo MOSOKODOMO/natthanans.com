@@ -69,7 +69,7 @@
   },
   "survey": {
     "request": "Eight user-selected survey photographs, including five explicitly selected from the Forest Part II source folder, presented in Forest Part I after the opening viewer.",
-    "placement": "First content section after opening viewer, followed by the section GIF and final labelled plan.",
+    "placement": "First content section after the opening viewer, followed by the five-drawing section slider and final labelled plan.",
     "images": [
       {
         "source": "assets/16_forest_1/All Resources/perspective002_field_photo_original.png",
@@ -450,7 +450,8 @@
         "duration_ms": 100
       }
     ],
-    "method": "Original images proportionally fitted and centred on a shared white canvas. Source annotations and full extents retained. Shared-palette 600 ms dissolves; no AI generation or retouching. Native source resolutions are recorded; fitting does not add original detail."
+    "method": "Original images proportionally fitted and centred on a shared white canvas. Source annotations and full extents retained. Shared-palette 600 ms dissolves; no AI generation or retouching. Native source resolutions are recorded; fitting does not add original detail.",
+    "status": "Archived; replaced on the website by a manual five-drawing sliding gallery at user request."
   },
   "replaced_opening_images": [
     {
@@ -592,7 +593,7 @@
   ],
   "final_plan": {
     "file": "assets/forest_camp_plan_render_20261204.webp",
-    "placement": "After the automatic section GIF and before next-project navigation",
+    "placement": "After the section drawing slider; final project content section.",
     "labels": [
       {
         "text": "Level 3",
@@ -608,5 +609,71 @@
       }
     ],
     "label_method": "Responsive HTML text beside the image, preserving all rendered pixels and remaining sharp at every screen size."
-  }
+  },
+  "section_slider": {
+    "request": "Replace the section GIF with the same equal-height sliding style as the survey gallery.",
+    "images": [
+      {
+        "source": "assets/16_forest_1/All Resources/section001_future_section_original.png",
+        "file": "assets/forest_section_drawing_01_20261204.webp",
+        "title": "Future section",
+        "width": 760,
+        "height": 756,
+        "source_sha256": "58ca15e7af593eb93ec879f88f1350193c852228ce7452daded7f25ace66f423",
+        "web_sha256": "17e20da82602d44005e273f73f98973b82069dfee469fd61a9f8c3b664e1b7d9",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan001_camp_plan_original.png",
+        "file": "assets/forest_section_drawing_02_20261204.webp",
+        "title": "Camp section 01",
+        "width": 533,
+        "height": 446,
+        "source_sha256": "032648bb57d049a3a0f83e5409c7a9678ea46471a394f8cdbe41ef01103fc8fc",
+        "web_sha256": "c57ba06a584ca09ed8a52338f0b3e559cabec3f30804a0cb6127a9c3907e30f2",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan002_camp_plan_02_original.png",
+        "file": "assets/forest_section_drawing_03_20261204.webp",
+        "title": "Camp section 02",
+        "width": 533,
+        "height": 460,
+        "source_sha256": "24e745f0bcbf9ecaf7a07326e287e098bbe93d4f57492d3a55eb66bfd379e7c8",
+        "web_sha256": "34fbc64eaa09e0a89048e17f2a5e499cc277e850c42c6880cbd94dde1c5eb5cc",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan004_camp_plan_04_original.png",
+        "file": "assets/forest_section_drawing_04_20261204.webp",
+        "title": "Camp section 03",
+        "width": 533,
+        "height": 446,
+        "source_sha256": "a06828b293f32f7ba16a2a629c96d54cde2efbca27538507e8e03ba399908bb2",
+        "web_sha256": "a44602f7d6d11c70a9a1f13555e371f0b189cdd287b47aa05a978a7a42de252a",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan005_camp_plan_05_original.png",
+        "file": "assets/forest_section_drawing_05_20261204.webp",
+        "title": "Camp section 04",
+        "width": 533,
+        "height": 461,
+        "source_sha256": "f37ffcd4264ef9610903af25c5ec71e61d233fbe8cbd1f3ebab587b885eba60e",
+        "web_sha256": "b87f7924e1e1344baf03bb4f27010b7cc7db0aaf7218daf38599e88000744184",
+        "decoded_rgb_identical": true
+      }
+    ],
+    "placement": "After survey photographs and before labelled campsite plan",
+    "controls": [
+      "Draggable bar",
+      "Previous / Next",
+      "Horizontal swipe",
+      "Keyboard range navigation",
+      "Click to enlarge"
+    ],
+    "method": "Native-size pixel-identical lossless WebP from each original drawing. Natural proportions retained; no image edits or generated content.",
+    "presentation": "Large section drawings retained: 620 CSS pixels high on desktop (Camp section 01 is about 741 pixels wide, matching the former GIF drawing at 740 x 619), scaled proportionally on mobile. Neighbouring drawings visible at the sides."
+  },
+  "project_navigation": "Large next-project block removed. Translucent white previous/next edge arrows show only after the final labelled plan is reached, with hover/focus or touch preview cards."
 }

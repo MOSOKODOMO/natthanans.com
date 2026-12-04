@@ -1,6 +1,5 @@
 (() => {
- const section = document.querySelector('.forest-survey');
- if (!section) return;
+ document.querySelectorAll('[data-filmstrip]').forEach(section => {
  const cards = [...section.querySelectorAll('.survey-card')];
  const range = section.querySelector('.survey-range');
  const caption = section.querySelector('.survey-caption');
@@ -70,4 +69,5 @@
  stage.addEventListener('dragstart', event => event.preventDefault());
  new ResizeObserver(layout).observe(stage);
  select(0);
+ });
 })();

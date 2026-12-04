@@ -1,0 +1,30 @@
+/* Adjacent projects appear only when the final project section is reached. */
+.project-edge-nav[hidden],.project-edge-preview[hidden]{display:none!important}
+.project-edge-nav{position:fixed;inset:0;z-index:40;pointer-events:none}
+.project-edge{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto}
+.project-edge-prev{left:0}.project-edge-next{right:0}
+.project-edge-trigger{display:flex;align-items:center;justify-content:center;width:46px;height:112px;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.65);color:#646e73;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.project-edge-prev .project-edge-trigger{border-left:0;border-radius:0 5px 5px 0}
+.project-edge-next .project-edge-trigger{border-right:0;border-radius:5px 0 0 5px}
+.project-edge-trigger svg{width:27px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.project-edge-trigger:hover,.project-edge-trigger[aria-expanded=true]{background:rgba(255,255,255,.85);color:var(--ink)}
+.project-edge-trigger:focus-visible{outline-offset:-4px}
+.project-edge-preview{position:absolute;top:50%;transform:translateY(-50%);width:282px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 36px #24242424;border:1px solid #ffffffb3;border-radius:5px;overflow:hidden;animation:project-preview-in .18s ease-out}
+.project-edge-prev .project-edge-preview{left:100%}.project-edge-next .project-edge-preview{right:100%}
+.project-edge-preview img{display:block;width:100%;height:166px;object-fit:cover}
+.project-edge-copy{display:flex;flex-direction:column;gap:10px;padding:20px}
+.project-edge-kicker{text-transform:uppercase;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.project-edge-copy strong{font-size:20px;font-weight:400;line-height:1.15;letter-spacing:-.025em}
+.project-edge-intro{font-size:13px;line-height:1.5;color:var(--muted)}
+.project-edge-visit{font-size:11px;line-height:1.4;margin-top:3px}
+.project-edge-preview:focus-visible{outline-offset:3px}
+@keyframes project-preview-in{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){
+ .project-edge-trigger{width:44px;height:84px}
+ .project-edge-trigger svg{width:22px;height:30px}
+ .project-edge-preview{width:min(270px,calc(100vw - 88px));max-height:calc(100dvh - 100px);overflow-y:auto}
+ .project-edge-preview img{height:145px}
+ .project-edge-copy{padding:16px;gap:8px}
+ .project-edge-copy strong{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.project-edge-preview{animation:none}.project-edge-trigger{transition:none}}
