@@ -1,0 +1,57 @@
+.cam-page{--cam-rust:#9a634b;--cam-sage:#76846b}
+.cam-explode{--cam-nav-height:60px;background:#f5f3ee;position:relative;scroll-margin-top:60px}
+.cam-explode-pin{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr);gap:clamp(28px,6vw,110px);padding:50px var(--gutter);max-width:1700px;margin:auto;align-items:center}
+.cam-explode-copy{position:relative;z-index:2}
+.cam-explode-copy .eyebrow{color:var(--cam-rust);font-size:12px;letter-spacing:.1em}
+.cam-explode-copy h2{font-size:clamp(32px,3.4vw,56px);line-height:1.08;letter-spacing:-.045em;margin:22px 0}
+.cam-explode-intro{font-size:16px;line-height:1.65;max-width:32ch;color:var(--muted)}
+.cam-level-list{list-style:none;margin:32px 0;padding:0}
+.cam-level-list li{font-size:14px;padding:10px 0;border-bottom:1px solid #d8d4cb;color:#777a70;transition:color .2s}
+.cam-level-list li span{font-size:11px;font-variant-numeric:tabular-nums;display:inline-block;width:32px;color:#9b9b90}
+.cam-level-list li.is-lifting{color:var(--cam-rust)}
+.cam-level-list li.is-revealed{color:#383e33}
+.cam-level-list li.is-revealed span{color:var(--cam-sage)}
+.cam-explode-controls{display:none;margin-top:28px}
+.cam-explode-controls label{display:flex;justify-content:space-between;font-size:12px}
+.cam-explode-controls output{font-variant-numeric:tabular-nums}
+.cam-explode-controls input{display:block;width:100%;margin:10px 0;height:24px;accent-color:var(--cam-rust);cursor:ew-resize}
+.cam-range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.cam-explode-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:13px}
+.cam-explode-links button{border:0;border-bottom:1px solid currentColor;padding:5px 0;background:none;font:inherit;color:inherit;cursor:pointer}
+.cam-explode-links a{padding:8px 0}
+.cam-explode-links button:hover,.cam-explode-links a:hover{color:var(--cam-rust)}
+.cam-explode-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:22px;max-width:36ch}
+.cam-explode-visual{position:relative;min-width:0}
+.cam-explode-static{display:block;width:min(100%,420px);height:auto;margin:auto}
+.cam-explode-canvas{display:none}
+.cam-explode.has-scroll-explode{height:460svh}
+.cam-explode.has-scroll-explode .cam-explode-pin{position:sticky;top:var(--cam-nav-height);height:calc(100svh - var(--cam-nav-height));padding-top:20px;padding-bottom:20px;overflow:hidden}
+.cam-explode.has-scroll-explode .cam-explode-visual{height:100%;min-height:0;overflow:hidden}
+.cam-explode.has-scroll-explode .cam-explode-static{display:none}
+.cam-explode.has-scroll-explode .cam-explode-controls{display:block}
+.cam-explode.has-scroll-explode .cam-explode-canvas{display:block;position:absolute;width:1200px;height:3261px;left:50%;margin-left:-600px;bottom:16px;transform-origin:50% 100%;will-change:transform}
+.cam-explode-layer{position:absolute;top:0;left:0;display:block;width:724px;max-width:none;height:auto;will-change:transform;pointer-events:none}
+.cam-page button:focus-visible,.cam-page input:focus-visible,.cam-page a:focus-visible{outline:2px solid var(--cam-rust);outline-offset:5px}
+@media(min-width:701px) and (max-height:780px){.cam-explode-copy h2{font-size:36px;margin:16px 0}.cam-level-list{margin:18px 0}.cam-level-list li{padding:7px 0}.cam-explode-controls{margin-top:18px}.cam-explode-links{margin-top:18px}.cam-explode-note{margin-top:14px}.cam-explode-intro{font-size:14px}}
+@media(max-width:700px){
+ .cam-explode-pin{grid-template-columns:1fr;gap:20px;padding:40px var(--gutter)}
+ .cam-explode-copy h2{font-size:34px;margin:12px 0;letter-spacing:-.035em}
+ .cam-explode-copy h2 br{display:none}
+ .cam-explode-intro{font-size:14px;max-width:44ch;line-height:1.5}
+ .cam-level-list{display:none}
+ .cam-explode-controls{margin-top:12px}
+ .cam-explode-links{margin-top:14px;gap:24px;font-size:12px}
+ .cam-explode-note{font-size:10px;margin-top:10px;max-width:none}
+ .cam-explode-copy .eyebrow{font-size:10px}
+ .cam-explode.has-scroll-explode{height:400svh}
+ .cam-explode.has-scroll-explode .cam-explode-pin{grid-template-rows:auto minmax(0,1fr);gap:8px;padding-top:18px;padding-bottom:8px}
+ .cam-explode.has-scroll-explode .cam-explode-copy{display:grid;grid-template-columns:1fr auto;column-gap:18px}
+ .cam-explode.has-scroll-explode .cam-explode-copy>.eyebrow,.cam-explode.has-scroll-explode .cam-explode-copy>h2,.cam-explode.has-scroll-explode .cam-explode-copy>.cam-explode-intro,.cam-explode.has-scroll-explode .cam-explode-controls{grid-column:1/-1}
+ .cam-explode.has-scroll-explode .cam-explode-note{grid-column:1/-1}
+ .cam-explode.has-scroll-explode .cam-explode-links{grid-column:1/-1}
+ .cam-explode-static{width:min(100%,350px)}
+}
+@media(max-height:620px) and (max-width:700px){.cam-explode.has-scroll-explode .cam-explode-intro,.cam-explode.has-scroll-explode .cam-explode-note{display:none}.cam-explode-copy h2{font-size:26px;margin:8px 0}.cam-explode-controls{margin-top:4px}.cam-explode-links{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.cam-level-list li{transition:none}}
+
+@media(max-width:700px){.cam-explode.has-scroll-explode .cam-explode-intro{display:none}.cam-explode-copy h2{font-size:30px}}
