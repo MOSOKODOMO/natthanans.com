@@ -5,42 +5,42 @@
   "retained_lead": "assets/forest_camp.webp",
   "ordered_additions": [
     {
-      "source": "assets/16_forest_1/drawings/forest1_camp_plan_06.jpeg",
-      "file": "assets/forest_camp_plan_20261204.webp",
-      "title": "Campsite and terrain",
-      "caption": "Original plan and perspective",
-      "alt": "Campsite structures and connecting routes on a contoured landscape, with a forest perspective below",
-      "width": 1222,
-      "height": 1527,
-      "source_sha256": "617767b52444ab8cd6bbc6934209b329238f9c30977ead2269094e38ceb750fe",
-      "web_sha256": "3d3d8018c233c81d014c48605535541c710f9fcf2c10c15d54461308e719234f",
-      "bytes": 1005128,
-      "decoded_rgb_identical": true
-    },
-    {
-      "source": "assets/16_forest_1/All Resources/diagram001_field_research_original.png",
-      "file": "assets/forest_regional_research_20261204.webp",
-      "title": "The regional landscape",
-      "caption": "Original field research",
-      "alt": "Regional field-research map of the Nakhon Si Thammarat mountain range",
-      "width": 760,
-      "height": 756,
-      "source_sha256": "68a6d4bab9a78489e5dad49efd29239a35a96cfa5084b7fd1e19faf986195c33",
-      "web_sha256": "bb33b658b061540fed4397a34423f68fd427d1213063216a9e8d1b2d3db48deb",
-      "bytes": 332008,
-      "decoded_rgb_identical": true
-    },
-    {
-      "source": "assets/16_forest_1/All Resources/diagram002_field_research_02_original.png",
-      "file": "assets/forest_mines_parks_20261204.webp",
-      "title": "Mines and national parks",
-      "caption": "Original field research",
-      "alt": "Terrain map identifying historic mine locations, national parks and the project site",
+      "source": "assets/17_forest_2/All Resources/diagram007_elfin_research_03_original.png",
+      "file": "assets/forest_bryophyte_routes_20261204.webp",
+      "title": "Bryophyte forest routes",
+      "caption": "Original terrain and ecology study",
+      "alt": "Bryophyte Forest Project terrain map with trekking routes, campsites, seasonal studies and a landscape section",
       "width": 1534,
       "height": 1530,
-      "source_sha256": "aa4f29e3ce8c8411075e77140df4c4bac50d86dbb46b79116c15d16d75574a3d",
-      "web_sha256": "7a0481ac2af9794eabc06bc0b7baa886839b2d5c0c6dbc0ed269cdb3fb33b31b",
-      "bytes": 1439234,
+      "source_sha256": "a3e39dd8647c9ce6652dc5ad113e966c3b165ff1189fca4e7be9e0b5ce517d88",
+      "web_sha256": "d10131819d9530bda62d7b6f05332df5965714ad2a9b12ae1c936e8779673244",
+      "bytes": 1675622,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/17_forest_2/All Resources/diagram009_field_history_02_original.png",
+      "file": "assets/forest_field_history_20261204.webp",
+      "title": "Forest history",
+      "caption": "Original field-history study",
+      "alt": "Regional forest-history map with a landscape timeline from early history to conservation",
+      "width": 1541,
+      "height": 1527,
+      "source_sha256": "8d1b711df9552237c090e51b3c06c1554280492c1570db1737541b8e9d9b5889",
+      "web_sha256": "801066f25bcf98ef564e06e1859f0b65f469554d5f84bdfc344222b293dbc290",
+      "bytes": 570778,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/17_forest_2/All Resources/diagram006_elfin_research_02_original.png",
+      "file": "assets/forest_climate_research_20261204.webp",
+      "title": "Forest, water and climate",
+      "caption": "Original forest research",
+      "alt": "Annotated forest section studying cloud moisture, rainfall, vegetation and the aquifer",
+      "width": 760,
+      "height": 755,
+      "source_sha256": "8878102e60c7542243585a1433052d5d4a8b44de5d80f3d076ada0205b29633e",
+      "web_sha256": "979a9764dc0b5e346712ab634a4d9129ad048fc1e8d65ad8a9096e3f4f514a4c",
+      "bytes": 245204,
       "decoded_rgb_identical": true
     },
     {
@@ -84,7 +84,7 @@
     }
   ],
   "method": "Native-size lossless sRGB WebP copies; decoded RGB verified identical to each source. No AI generation, cropping, retouching or restyling.",
-  "preservation": "All nineteen supplied source files retained unchanged. Existing content from Overview onward and shared scripts/styles unchanged.",
+  "preservation": "All twenty-two supplied source files retained unchanged, including the three superseded opening images. Survey carousel, section GIF, existing content from Overview onward and shared scripts/styles unchanged.",
   "responsive_derivative": {
     "source": "assets/forest_terrain_trails_20261204.webp",
     "file": "assets/forest_terrain_trails_screen_20261204.webp",
@@ -477,5 +477,56 @@
       }
     ],
     "method": "Original images proportionally fitted and centred on a shared white canvas. Source annotations and full extents retained. Shared-palette 600 ms dissolves; no AI generation or retouching. Native source resolutions are recorded; fitting does not add original detail."
-  }
+  },
+  "replaced_opening_images": [
+    {
+      "source": "assets/16_forest_1/All Resources/diagram001_field_research_original.png",
+      "file": "assets/forest_regional_research_20261204.webp",
+      "title": "The regional landscape",
+      "caption": "Original field research",
+      "alt": "Regional field-research map of the Nakhon Si Thammarat mountain range",
+      "width": 760,
+      "height": 756,
+      "source_sha256": "68a6d4bab9a78489e5dad49efd29239a35a96cfa5084b7fd1e19faf986195c33",
+      "web_sha256": "bb33b658b061540fed4397a34423f68fd427d1213063216a9e8d1b2d3db48deb",
+      "bytes": 332008,
+      "decoded_rgb_identical": true,
+      "replaced_by": "assets/forest_field_history_20261204.webp",
+      "user_mark": 1,
+      "opening_position": 3
+    },
+    {
+      "source": "assets/16_forest_1/All Resources/diagram002_field_research_02_original.png",
+      "file": "assets/forest_mines_parks_20261204.webp",
+      "title": "Mines and national parks",
+      "caption": "Original field research",
+      "alt": "Terrain map identifying historic mine locations, national parks and the project site",
+      "width": 1534,
+      "height": 1530,
+      "source_sha256": "aa4f29e3ce8c8411075e77140df4c4bac50d86dbb46b79116c15d16d75574a3d",
+      "web_sha256": "7a0481ac2af9794eabc06bc0b7baa886839b2d5c0c6dbc0ed269cdb3fb33b31b",
+      "bytes": 1439234,
+      "decoded_rgb_identical": true,
+      "replaced_by": "assets/forest_climate_research_20261204.webp",
+      "user_mark": 2,
+      "opening_position": 4
+    },
+    {
+      "source": "assets/16_forest_1/drawings/forest1_camp_plan_06.jpeg",
+      "file": "assets/forest_camp_plan_20261204.webp",
+      "title": "Campsite and terrain",
+      "caption": "Original plan and perspective",
+      "alt": "Campsite structures and connecting routes on a contoured landscape, with a forest perspective below",
+      "width": 1222,
+      "height": 1527,
+      "source_sha256": "617767b52444ab8cd6bbc6934209b329238f9c30977ead2269094e38ceb750fe",
+      "web_sha256": "3d3d8018c233c81d014c48605535541c710f9fcf2c10c15d54461308e719234f",
+      "bytes": 1005128,
+      "decoded_rgb_identical": true,
+      "replaced_by": "assets/forest_bryophyte_routes_20261204.webp",
+      "user_mark": 3,
+      "opening_position": 2
+    }
+  ],
+  "latest_request": "User numbered three opening images for replacement: 1 regional map -> field-history map; 2 mines/parks map -> forest climate study; 3 campsite board -> Bryophyte terrain/routes study. Seven opening images retained overall."
 }
