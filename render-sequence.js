@@ -40,7 +40,7 @@
   const skip = section.querySelector('.rs-skip');
   let geo = null, cur = null, target = 0, running = false, last = 0, raf = 0;
   let completed = false, entered = false, exploring = null, hoverTimer = 0;
-  let pointerDistance = 0, point = null, touchStart = null;
+  let pointerDistance = 0, point = null, touchStart = null, suppressImageClickUntil = 0;
   const explore = document.createElement('button');
   explore.type = 'button';
   explore.className = 'rs-explore';
@@ -49,6 +49,32 @@
   explore.setAttribute('aria-pressed', 'false');
   explore.title = 'Scroll over the centre image or use arrow keys to explore. Escape returns to page scrolling.';
   stage.append(explore);
+  let viewing = false;
+  const openSelected = () => {
+   const index = clamp(Math.round(cur ?? target), 0, n - 1);
+   const image = frames[index].querySelector('.rs-image');
+   const returnOffset = -section.getBoundingClientRect().top;
+   stopExploring();
+   cancelAnimationFrame(raf);
+   running = false; last = 0;
+   target = cur = index;
+   render(cur);
+   viewing = true;
+   document.dispatchEvent(new CustomEvent('portfolio:open-image', { detail: {
+    src: image.currentSrc || image.src,
+    alt: image.alt,
+    opener: frames[index],
+    fullscreen: true,
+    onClose: () => {
+     measure();
+     target = cur = index;
+     const top = section.getBoundingClientRect().top + window.scrollY;
+     window.scrollTo({ top: top + (completed ? returnOffset : index * geo.step), behavior: 'instant' });
+     render(cur);
+     viewing = false;
+    }
+   }}));
+  };
 
   const measure = () => {
    const W = stage.clientWidth, H = stage.clientHeight, mobile = W <= 700;
@@ -113,6 +139,7 @@
     f.style.opacity = o.toFixed(3);
     f.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     f.classList.toggle('is-main', near > 0.5);
+    f.tabIndex = near > 0.5 ? 0 : -1;
     f.setAttribute('aria-hidden', near > 0.5 ? 'false' : 'true');
     if (glows[i]) { glows[i].style.opacity = near.toFixed(3); glows[i].style.visibility = near < 0.01 ? 'hidden' : 'visible'; }
     if (caps[i]) caps[i].style.opacity = clamp(near * 2 - 1, 0, 1).toFixed(3);
@@ -173,6 +200,7 @@
    explore.hidden = false;
   };
   const wake = () => {
+   if (viewing || document.getElementById('image-dialog')?.open) return;
    if (completed) { stopExploring(); return; }
    const rect = section.getBoundingClientRect();
    if (entered && rect.bottom <= 0) { finish(); return; }
@@ -241,17 +269,32 @@
    const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
    touchStart = null;
    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    suppressImageClickUntil = Date.now() + 400;
     startExploring('control'); target = clamp(Math.round(target) + (dx < 0 ? 1 : -1), 0, n - 1); animate();
    }
   }, { passive: true });
 
-  // Click a render on the ring to turn the wheel to it.
-  frames.forEach((f, i) => f.addEventListener('click', () => {
-   if (completed) { startExploring('control'); target = i; animate(); return; }
-   if (f.classList.contains('is-main') || !geo) return;
-   const top = section.getBoundingClientRect().top + window.scrollY;
-   window.scrollTo({ top: top + i * geo.step, behavior: reduce.matches ? 'instant' : 'smooth' });
-  }));
+  // Side images turn the wheel; the centre image opens the viewer.
+  frames.forEach((f, i) => {
+   f.setAttribute('role', 'button');
+   f.setAttribute('aria-label', (f.querySelector('.rs-image')?.alt || 'Project image') + ' — view fullscreen');
+   f.addEventListener('keydown', e => {
+    if (f.classList.contains('is-main') && (e.key === 'Enter' || e.key === ' ')) {
+     e.preventDefault(); openSelected();
+    }
+   });
+   f.addEventListener('click', e => {
+    if (Date.now() < suppressImageClickUntil) return;
+    if (f.classList.contains('is-main')) {
+     if (e.target === f.querySelector('.rs-image')) openSelected();
+     return;
+    }
+    if (completed) { startExploring('control'); target = i; animate(); return; }
+    if (!geo) return;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + i * geo.step, behavior: reduce.matches ? 'instant' : 'smooth' });
+   });
+  });
 
   if (skip) skip.addEventListener('click', e => {
    const t = document.querySelector(skip.getAttribute('href'));

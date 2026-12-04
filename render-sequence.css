@@ -76,3 +76,8 @@
 .rs-explore{position:absolute;z-index:73;left:50%;top:clamp(16px,3vh,28px);transform:translateX(-50%);padding:9px 14px;border:1px solid rgba(245,243,238,.35);border-radius:999px;color:var(--paper);background:rgba(36,36,36,.35);font-size:12px;letter-spacing:.03em;white-space:nowrap}
 .rs-explore:hover,.rs-explore:focus-visible,.is-exploring .rs-explore{background:rgba(36,36,36,.65);border-color:rgba(245,243,238,.7)}
 @media(max-width:700px){.rs-explore{left:var(--gutter);transform:none;font-size:11px;padding:8px 10px}}
+
+/* The centre image opens directly; side images still turn the wheel. */
+.is-active .rs-frame.is-main .rs-image{cursor:zoom-in}
+.is-active .rs-frame:focus-visible{outline:none}
+.is-active .rs-frame:focus-visible .rs-image{outline:2px solid var(--paper);outline-offset:4px}
