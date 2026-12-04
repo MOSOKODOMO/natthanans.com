@@ -1,0 +1,481 @@
+{
+  "date": "2026-12-04",
+  "project": "Forest Restoration / Part I",
+  "request": "Add the six user-selected original images to the opening scroll viewer.",
+  "retained_lead": "assets/forest_camp.webp",
+  "ordered_additions": [
+    {
+      "source": "assets/16_forest_1/drawings/forest1_camp_plan_06.jpeg",
+      "file": "assets/forest_camp_plan_20261204.webp",
+      "title": "Campsite and terrain",
+      "caption": "Original plan and perspective",
+      "alt": "Campsite structures and connecting routes on a contoured landscape, with a forest perspective below",
+      "width": 1222,
+      "height": 1527,
+      "source_sha256": "617767b52444ab8cd6bbc6934209b329238f9c30977ead2269094e38ceb750fe",
+      "web_sha256": "3d3d8018c233c81d014c48605535541c710f9fcf2c10c15d54461308e719234f",
+      "bytes": 1005128,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/16_forest_1/All Resources/diagram001_field_research_original.png",
+      "file": "assets/forest_regional_research_20261204.webp",
+      "title": "The regional landscape",
+      "caption": "Original field research",
+      "alt": "Regional field-research map of the Nakhon Si Thammarat mountain range",
+      "width": 760,
+      "height": 756,
+      "source_sha256": "68a6d4bab9a78489e5dad49efd29239a35a96cfa5084b7fd1e19faf986195c33",
+      "web_sha256": "bb33b658b061540fed4397a34423f68fd427d1213063216a9e8d1b2d3db48deb",
+      "bytes": 332008,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/16_forest_1/All Resources/diagram002_field_research_02_original.png",
+      "file": "assets/forest_mines_parks_20261204.webp",
+      "title": "Mines and national parks",
+      "caption": "Original field research",
+      "alt": "Terrain map identifying historic mine locations, national parks and the project site",
+      "width": 1534,
+      "height": 1530,
+      "source_sha256": "aa4f29e3ce8c8411075e77140df4c4bac50d86dbb46b79116c15d16d75574a3d",
+      "web_sha256": "7a0481ac2af9794eabc06bc0b7baa886839b2d5c0c6dbc0ed269cdb3fb33b31b",
+      "bytes": 1439234,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/16_forest_1/All Resources/diagram003_field_research_03_original.png",
+      "file": "assets/forest_ecology_20261204.webp",
+      "title": "Life in the forest",
+      "caption": "Original ecological study",
+      "alt": "Forest ecology collage showing terrain, trees, elephants, rocks and people",
+      "width": 760,
+      "height": 755,
+      "source_sha256": "1165ff81b83212014db4015884e43838bd006f62384560cd8bb9ff81d742be92",
+      "web_sha256": "95960061ddd832b7e3c7f52fece9a53943551740fd6abb8274636ac42ed83b45",
+      "bytes": 448904,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/16_forest_1/All Resources/diagram004_intro_original_alt02.png",
+      "file": "assets/forest_terrain_trails_20261204.webp",
+      "title": "Terrain and trails",
+      "caption": "Original site study",
+      "alt": "Annotated forest terrain study showing trekking routes, steep cliffs and bamboo woodland",
+      "width": 4961,
+      "height": 3517,
+      "source_sha256": "b5fa3e2b3f027b5da8194324ddd94c469d91df495e097743fcb5e839e4cc8d56",
+      "web_sha256": "1a3fef56dc861f128769bab03e2d969f37b7a62a9d1303f5d4668143118d1a68",
+      "bytes": 9560460,
+      "decoded_rgb_identical": true
+    },
+    {
+      "source": "assets/16_forest_1/All Resources/perspective005_regrowth_original.png",
+      "file": "assets/forest_regrowth_20261204.webp",
+      "title": "Regrowth",
+      "caption": "Original project perspective",
+      "alt": "Forest regrowth around lightweight campsite structures during the rainy season",
+      "width": 1181,
+      "height": 1179,
+      "source_sha256": "5f4e209db0f217f1177f252656a00429516580b50184db93f9bcfe6c9ebc0bdf",
+      "web_sha256": "9e2ce13a63805ec3702ce83e818b8741029f2b2300ba6504ae777a4747d52f9b",
+      "bytes": 1103940,
+      "decoded_rgb_identical": true
+    }
+  ],
+  "method": "Native-size lossless sRGB WebP copies; decoded RGB verified identical to each source. No AI generation, cropping, retouching or restyling.",
+  "preservation": "All nineteen supplied source files retained unchanged. Existing content from Overview onward and shared scripts/styles unchanged.",
+  "responsive_derivative": {
+    "source": "assets/forest_terrain_trails_20261204.webp",
+    "file": "assets/forest_terrain_trails_screen_20261204.webp",
+    "width": 2400,
+    "height": 1701,
+    "bytes": 2635812,
+    "sha256": "5fe9415b62f4071f334e2a63828acdaf9186b6f29f74415ef8a6ef42692f717b",
+    "method": "Proportional 2400-pixel screen copy for the 4961-pixel terrain study. Full native-size lossless copy retained in srcset. Original proportions, colours and annotations preserved."
+  },
+  "survey": {
+    "request": "Eight user-selected survey photographs, including five explicitly selected from the Forest Part II source folder, presented in Forest Part I after the opening viewer.",
+    "placement": "First content section after the opening viewer; before Overview.",
+    "images": [
+      {
+        "source": "assets/16_forest_1/All Resources/perspective002_field_photo_original.png",
+        "file": "assets/forest_survey_stream_20261204.webp",
+        "title": "Walking the stream",
+        "alt": "Field survey photograph of trekkers crossing a rocky stream in dense tropical forest",
+        "width": 764,
+        "height": 751,
+        "bytes": 761628,
+        "source_sha256": "8fca4c1d08af29079dd14abf2db6274a60cb1a8cb7ec67231b14d0cb5034b5e1",
+        "web_sha256": "b7ef6ae24cdfb2415ec88ea582fee08b7d0da785c17dde80c7b71e8cee2ed7a9",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/perspective003_field_photo_02_original.png",
+        "file": "assets/forest_survey_route_20261204.webp",
+        "title": "Following the water",
+        "alt": "Field survey photograph of a rocky stream and trekking route through the forest",
+        "width": 762,
+        "height": 756,
+        "bytes": 748358,
+        "source_sha256": "1aac60dc6f9bbd6dd18ae3e9d11e01f3cc3e5278fe8fc503e21b39c51629203f",
+        "web_sha256": "bc0b473796d0a73c902f14ab2a282a26894f17a6391ad2d0066b709ec8e75caf",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/perspective004_field_photo_03_original.png",
+        "file": "assets/forest_survey_rocks_20261204.webp",
+        "title": "Between the rocks",
+        "alt": "Field survey photograph of two people standing in a gap between large forest boulders",
+        "width": 427,
+        "height": 425,
+        "bytes": 271972,
+        "source_sha256": "f5f1c4e5983da4c7eb7d0f8dc7fe02f8002b9fd8153d413517830968e5c4d422",
+        "web_sha256": "abb754d280885424b4d8058aea33e4310e929a9f8026983884340293e0e41465",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/17_forest_2/All Resources/perspective007_field_photo_03_original.png",
+        "file": "assets/forest_survey_map_20261204.webp",
+        "title": "Reading the map",
+        "alt": "Field survey photograph of a paper terrain map illuminated by torchlight",
+        "width": 760,
+        "height": 503,
+        "bytes": 185562,
+        "source_sha256": "6c1634fcdaae9a1d64588cba040f62969a34d80b448a1a294627ce864f9d60d4",
+        "web_sha256": "679efe6f44f5e8e49b3337758d1fadb2abc576cc5bce1c1a0f0e03b467816a0c",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/17_forest_2/All Resources/perspective005_field_photo_original.png",
+        "file": "assets/forest_survey_measure_20261204.webp",
+        "title": "Surveying the stream",
+        "alt": "Field survey photograph of people measuring beside a forest stream",
+        "width": 760,
+        "height": 493,
+        "bytes": 563164,
+        "source_sha256": "a9bbded709505cb82e4f686d138a005d3883d157bc57908cf5e9833caa8432e4",
+        "web_sha256": "20a7af9a044b82f388776b55438293d0a8ea1807f47dc76393903cfe4210c4d5",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/17_forest_2/All Resources/perspective008_field_photo_04_original.png",
+        "file": "assets/forest_survey_canopy_20261204.webp",
+        "title": "Light through the canopy",
+        "alt": "Field photograph of sunlight passing through a dense forest canopy",
+        "width": 765,
+        "height": 751,
+        "bytes": 751076,
+        "source_sha256": "58fbb27d75506d6b567cfdc89e502b55a12ebe3613a77184c786bfe155355445",
+        "web_sha256": "d44faeaa6ee10d786c810450f9da8a3e65f1641ad45b6208e371e8e8569e3abc",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/17_forest_2/All Resources/section002_section_02_original.png",
+        "file": "assets/forest_survey_river_20261204.webp",
+        "title": "Along the river",
+        "alt": "Wide field photograph of a rocky forest river beneath a green canopy",
+        "width": 760,
+        "height": 343,
+        "bytes": 375476,
+        "source_sha256": "abc617f54bec34870f4bf06b5d4cb7b6d71e20b5a6d81526162767f4bd014332",
+        "web_sha256": "35f65d42d515f63253d6bf49a9c55a57ae0b3c8489e6d9dc5d6ab6c647584b72",
+        "decoded_rgb_identical": true
+      },
+      {
+        "source": "assets/17_forest_2/All Resources/perspective010_field_photo_06_original.png",
+        "file": "assets/forest_survey_camp_20261204.webp",
+        "title": "Camp beside the water",
+        "alt": "Field photograph of a temporary hammock camp beside a forest stream",
+        "width": 760,
+        "height": 344,
+        "bytes": 389088,
+        "source_sha256": "11c46da5e43b825ad771a29644ebebdf6e333407cbb2a9769957d64e5f22dcd7",
+        "web_sha256": "c7bb47d5d3e5482ed4d57d45b303f153d8fd87c5a5c7d306ef27938b2ec94367",
+        "decoded_rgb_identical": true
+      }
+    ],
+    "controls": [
+      "Previous / next",
+      "Click side preview",
+      "Swipe horizontally",
+      "Draggable range bar with keyboard arrows",
+      "Click centre photo to inspect"
+    ],
+    "method": "Native-size lossless sRGB WebPs with decoded RGB equality checks; no cropping or retouching."
+  },
+  "section_animation": {
+    "request": "Combine five supplied sections in the supplied order into a GIF, immediately after the survey photographs.",
+    "file": "assets/forest_sections_sequence_20261204.gif",
+    "width": 800,
+    "height": 800,
+    "frames": 35,
+    "duration_ms": 18000,
+    "hold_ms": 3000,
+    "fade_ms": 600,
+    "loop": true,
+    "bytes": 6030684,
+    "sha256": "7fc5f94f39421e2aa63a95d8ad65241d359b59bc5eeb544093ef92afb428fc65",
+    "static_fallback": "assets/forest_sections_static_20261204.webp",
+    "images": [
+      {
+        "source": "assets/16_forest_1/All Resources/section001_future_section_original.png",
+        "title": "Future section",
+        "source_width": 760,
+        "source_height": 756,
+        "source_sha256": "58ca15e7af593eb93ec879f88f1350193c852228ce7452daded7f25ace66f423",
+        "aligned": "forest_section_01_aligned.png",
+        "presentation_width": 684,
+        "presentation_height": 680
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan001_camp_plan_original.png",
+        "title": "Camp section 01",
+        "source_width": 533,
+        "source_height": 446,
+        "source_sha256": "032648bb57d049a3a0f83e5409c7a9678ea46471a394f8cdbe41ef01103fc8fc",
+        "aligned": "forest_section_02_aligned.png",
+        "presentation_width": 740,
+        "presentation_height": 619
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan002_camp_plan_02_original.png",
+        "title": "Camp section 02",
+        "source_width": 533,
+        "source_height": 460,
+        "source_sha256": "24e745f0bcbf9ecaf7a07326e287e098bbe93d4f57492d3a55eb66bfd379e7c8",
+        "aligned": "forest_section_03_aligned.png",
+        "presentation_width": 740,
+        "presentation_height": 639
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan004_camp_plan_04_original.png",
+        "title": "Camp section 03",
+        "source_width": 533,
+        "source_height": 446,
+        "source_sha256": "a06828b293f32f7ba16a2a629c96d54cde2efbca27538507e8e03ba399908bb2",
+        "aligned": "forest_section_04_aligned.png",
+        "presentation_width": 740,
+        "presentation_height": 619
+      },
+      {
+        "source": "assets/16_forest_1/All Resources/plan005_camp_plan_05_original.png",
+        "title": "Camp section 04",
+        "source_width": 533,
+        "source_height": 461,
+        "source_sha256": "f37ffcd4264ef9610903af25c5ec71e61d233fbe8cbd1f3ebab587b885eba60e",
+        "aligned": "forest_section_05_aligned.png",
+        "presentation_width": 740,
+        "presentation_height": 640
+      }
+    ],
+    "timeline": [
+      {
+        "type": "hold",
+        "image": 1,
+        "duration_ms": 3000
+      },
+      {
+        "type": "fade",
+        "from": 1,
+        "to": 2,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 1,
+        "to": 2,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 1,
+        "to": 2,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 1,
+        "to": 2,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 1,
+        "to": 2,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 1,
+        "to": 2,
+        "duration_ms": 100
+      },
+      {
+        "type": "hold",
+        "image": 2,
+        "duration_ms": 3000
+      },
+      {
+        "type": "fade",
+        "from": 2,
+        "to": 3,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 2,
+        "to": 3,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 2,
+        "to": 3,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 2,
+        "to": 3,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 2,
+        "to": 3,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 2,
+        "to": 3,
+        "duration_ms": 100
+      },
+      {
+        "type": "hold",
+        "image": 3,
+        "duration_ms": 3000
+      },
+      {
+        "type": "fade",
+        "from": 3,
+        "to": 4,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 3,
+        "to": 4,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 3,
+        "to": 4,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 3,
+        "to": 4,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 3,
+        "to": 4,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 3,
+        "to": 4,
+        "duration_ms": 100
+      },
+      {
+        "type": "hold",
+        "image": 4,
+        "duration_ms": 3000
+      },
+      {
+        "type": "fade",
+        "from": 4,
+        "to": 5,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 4,
+        "to": 5,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 4,
+        "to": 5,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 4,
+        "to": 5,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 4,
+        "to": 5,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 4,
+        "to": 5,
+        "duration_ms": 100
+      },
+      {
+        "type": "hold",
+        "image": 5,
+        "duration_ms": 3000
+      },
+      {
+        "type": "fade",
+        "from": 5,
+        "to": 1,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 5,
+        "to": 1,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 5,
+        "to": 1,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 5,
+        "to": 1,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 5,
+        "to": 1,
+        "duration_ms": 100
+      },
+      {
+        "type": "fade",
+        "from": 5,
+        "to": 1,
+        "duration_ms": 100
+      }
+    ],
+    "method": "Original images proportionally fitted and centred on a shared white canvas. Source annotations and full extents retained. Shared-palette 600 ms dissolves; no AI generation or retouching. Native source resolutions are recorded; fitting does not add original detail."
+  }
+}
