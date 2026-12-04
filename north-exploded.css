@@ -57,14 +57,8 @@
 }
 @media(max-height:620px) and (max-width:700px){.has-scroll-explode .north-explode-intro,.has-scroll-explode .north-explode-note{display:none}.north-explode-copy h2{font-size:26px;margin:8px 0}.north-explode-controls{margin-top:4px}.north-explode-links{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.north-level-list li{transition:none}}
-.north-plans{background:#fff;scroll-margin-top:60px}
+.north-plans{background:#f5f3ee;scroll-margin-top:60px}
 .north-plans .eyebrow{color:var(--north-rust)}
 .north-plan-player{max-width:1100px;margin:0 auto}
 .north-plan-image{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
-.north-plan-controls{display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:14px}
-.north-plan-controls button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer}
-.north-plan-controls a{text-decoration:underline;text-underline-offset:4px}
-.north-plan-player figcaption{margin:24px auto 0;text-align:center}
-@media(max-width:700px){.north-page .project-nav{gap:20px}.north-plan-controls{gap:12px;font-size:12px}.has-scroll-explode .north-explode-intro{display:none}.north-explode-copy h2{font-size:30px}}
-
-.north-plan-controls button:hover,.north-plan-controls button:focus-visible{border-color:var(--ink)}
+@media(max-width:700px){.north-page .project-nav{gap:20px}.has-scroll-explode .north-explode-intro{display:none}.north-explode-copy h2{font-size:30px}}
