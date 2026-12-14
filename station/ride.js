@@ -5,7 +5,10 @@ const art = {
   "station": "station/station.webp",
   "tunnel": "station/tunnel.webp",
   "train": "station/train.webp",
-  "metro": "station/metro.webp",
+  "pp21Section": "station/metro.webp",
+  "pp18Concourse": "station/pp18_concourse.webp",
+  "pp21Platform": "station/pp21_platform.webp",
+  "vs01Entry": "station/vs01_entry.webp",
   "coordination": "station/coordination.webp",
   "urban": "station/urban.webp",
   "north": "station/north.webp",
@@ -14,8 +17,6 @@ const art = {
   "skylines": "station/skylines.webp",
   "daylight": "station/daylight.webp",
   "mobile": "station/mobile.webp",
-  "concourse": "station/concourse.webp",
-  "outside": "station/outside.webp",
   "inside": "station/inside.webp",
   "northStudio": "station/northStudio.webp",
   "communityDeck": "station/communityDeck.webp",
@@ -42,18 +43,19 @@ const projects = document.querySelector("#projects");
 const stops = ["Professional work", "Academic work"];
 const pause = document.querySelector("#pause");
 const exhibits = [
-  ["metro", "Bangkok MRT", "2022–2023", "Bangkok, Thailand", "Underground metro stations"],
-  ["coordination", "Revit + Coordination", "2022–2023", "Bangkok, Thailand", "VS01 ventilation shaft"],
+  ["pp18", "Bangkok MRT · PP18", "2022–2023", "Bangkok, Thailand", "Si Yan Station"],
+  ["coordination", "VS01", "2022–2023", "Bangkok, Thailand", "Ventilation shaft · Revit coordination"],
   ["urban", "The Urban Playground", "2026 · S2", "Heidelberg West, Melbourne", "Public landscape + recreation"],
   ["north", "Reinvent RMIT North Precinct", "2025 · S2", "Carlton, Melbourne", "Learning spaces + gardens"],
   ["nile", "Nile Zero", "Year 3 · S1", "Rhoda Island, Cairo", "Collective housing"],
   ["community", "Ruay Ruengrung Community", "Year 3 · S2", "Bangkok, Thailand", "Riverside community + public realm"],
+  ["pp21", "Bangkok MRT · PP21", "2022–2023", "Bangkok, Thailand", "Purple Line station"],
 ];
 
 // Each pair of screens shares a platform, with independent ad reels.
 const reels = [
-  [[0,"metro"], [0,"entrySection"], [0,"concourse"]],
-  [[1,"coordination"], [1,"outside"], [1,"inside"]],
+  [[0,"entrySection"], [6,"pp21Platform"], [0,"pp18Concourse"], [6,"pp21Section"]],
+  [[1,"vs01Entry"], [1,"coordination"], [1,"inside"]],
   [[2,"urban"], [4,"nile"], [2,"urban"], [4,"nilePlan"]],
   [[3,"north"], [5,"community"], [3,"northStudio"], [5,"communityDeck"]]
 ];
@@ -145,7 +147,7 @@ function imageFrom(uri) {
   return source.decode().then(() => source);
 }
 
-// The two stations share a single atlas for all fourteen project views.
+// The two stations share a single atlas for all fifteen project views.
 function galleryTexture(images) {
   const sheet = document.createElement("canvas");
   sheet.width = 2048;
