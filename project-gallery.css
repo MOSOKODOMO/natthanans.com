@@ -1,0 +1,94 @@
+.project-heading {
+  padding-block: clamp(26px, 4vh, 50px);
+}
+.project-title {
+  margin-top: 18px;
+}
+.project-title h1 {
+  max-width: none;
+  font-size: clamp(2.1rem, 6vw, 5.75rem);
+  text-wrap: balance;
+}
+.project-metadata {
+  margin-top: clamp(22px, 3vh, 38px);
+}
+.project-drawings {
+  padding-block: clamp(32px, 6vh, 72px);
+}
+.project-drawings h2 {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  margin: 0 0 18px;
+}
+.drawing-panels [role=tabpanel] > .drawing-button {
+  height: clamp(350px, 65vh, 900px);
+  padding: 0;
+}
+.drawing-tabs button {
+  min-width: 0;
+}
+.drawing-tabs button:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 620px) {
+  .drawing-tabs {
+    overflow: visible;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+  .drawing-tabs:not(:has(:nth-child(4))) {
+    grid-template-columns: auto auto auto;
+  }
+  .drawing-tabs button {
+    padding-block: 12px;
+  }
+  .drawing-panels [role=tabpanel] > .drawing-button {
+    height: auto;
+  }
+  .drawing-panels .drawing-button img {
+    height: auto;
+  }
+}
+/* Keep adjacent-project controls clear of the sheets on narrow screens. */
+@media (max-width: 960px) {
+  .project-edge-nav {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding-inline: var(--gutter);
+    background: white;
+    border-top: 1px solid var(--line);
+  }
+  .project-edge-nav::before,
+  .project-edge-nav::after {
+    content: none;
+  }
+  .project-edge {
+    position: relative;
+    top: auto;
+    transform: none;
+  }
+  .project-edge-trigger {
+    gap: 6px;
+    width: auto;
+    height: 58px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .project-edge-trigger svg {
+    width: 17px;
+  }
+  .project-edge-prev .project-edge-trigger::after {
+    content: "Previous";
+  }
+  .project-edge-next .project-edge-trigger::before {
+    content: "Next";
+  }
+  .project-edge .project-edge-preview {
+    top: auto;
+    bottom: 100%;
+    transform: none;
+  }
+  .project-edge-prev .project-edge-preview { left: 0; }
+  .project-edge-next .project-edge-preview { right: 0; }
+}
