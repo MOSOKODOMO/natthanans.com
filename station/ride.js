@@ -69,7 +69,7 @@ function setCaption(display, slide) {
   display.link.firstElementChild.textContent = label;
   display.panel.setAttribute("aria-label", "Next image on " + (display.right ? "right" : "left") + " screen. Showing " + label);
   if (scene.classList.contains("still-mode")) {
-    display.panel.style.backgroundImage = 'url("' + art[imageKey] + '")';
+    display.panel.style.setProperty("--poster-art", 'url("' + art[imageKey] + '")');
   }
 }
 const displays = reels.map((reel, index) => {
@@ -102,6 +102,8 @@ const tunnelEnd = tunnelStart + 4 * bayLength;
 const academicZ = tunnelEnd - .495;
 const exhibitPositions = [0, academicZ];
 const departureEnd = .253;
+const platformWidth = .211;
+const cruiseWidth = .118;
 
 // Cubic interpolation between scroll stops, with matched tangents.
 const route = [
@@ -109,8 +111,8 @@ const route = [
   [.398, .76, 11.5],
   [.526, 2.99, 26],
   [.572, 4.2, 26],
-  [.704, academicZ, .58],
-  [1, academicZ + .074, 0]
+  [.704, academicZ, .19],
+  [1, academicZ + .023, 0]
 ];
 
 function cameraPosition(progress) {
@@ -129,10 +131,12 @@ function motion(progress) {
   const inTunnel = smooth(tunnelStart - 2.55, tunnelStart - .35, distance)
     * (1 - smooth(tunnelEnd - 2.80, tunnelEnd - .75, distance));
   const stop = Number(distance > (tunnelStart + tunnelEnd) / 2);
-  return {
-    distance, inTunnel, stop,
-    width: 1 / mix(1 / .211, 1 / .118, smooth(0, departureEnd, progress))
-  };
+  const width = 1 / mix(1 / platformWidth, 1 / cruiseWidth, smooth(0, departureEnd, progress));
+  // Use the actual projected width so the fade follows the same curve
+  // in either direction, including a pause halfway through departure.
+  const departure = clamp((platformWidth - width) / (platformWidth - cruiseWidth));
+  const opacity = mix(.95, .8, departure);
+  return { distance, inTunnel, stop, width, opacity };
 }
 
 function imageFrom(uri) {
@@ -201,7 +205,7 @@ function makeRenderer(images) {
   gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `
 precision highp float;
 varying vec2 uv;
-uniform sampler2D station, mobile, skylines, daylight, tunnel, gallery, vapour;
+uniform sampler2D station, mobile, skylines, daylight, tunnel, gallery, vapour, lightMap;
 uniform bool portrait;
 uniform float cameraZ, time;
 const vec2 vp = vec2(.5, .575);
@@ -302,8 +306,23 @@ vec3 roofView(vec2 p, vec2 farUV, float stop) {
   return mix(frame, city, visibility);
 }
 
-float edge(vec2 p) {
-  return min(min(p.x, 1.-p.x), min(p.y, 1.-p.y));
+// A low-resolution copy of each project supplies local light, sampled
+// inside its own atlas tile so a neighbouring project cannot bleed in.
+vec3 screenLight(float slot, vec2 crop) {
+  vec2 cell = vec2(mod(slot,3.),floor(slot/3.));
+  vec2 extent = vec2(12.,8.);
+  vec2 pos = (cell*extent + .5 + clamp(crop,0.,1.) * (extent-1.)) / vec2(36.,40.);
+  return texture2D(lightMap,pos).rgb;
+}
+
+vec3 displayColor(vec3 c, float stop) {
+  vec3 tone = stop < .5 ? vec3(1.,.926,.841) : vec3(.98,.98,.994);
+  return clamp((c - .38) * 1.06 + .403,0.,1.) * tone;
+}
+
+float roundedDisplay(vec2 local, float aspect, float radius) {
+  vec2 d = (abs(local-.5)-.5) * vec2(aspect,1.) + radius;
+  return length(max(d,0.)) + min(max(d.x,d.y),0.) - radius;
 }
 
 vec3 poster(float slot, vec2 p) {
@@ -334,37 +353,66 @@ vec3 picture(vec2 p, vec3 surface, float stop) {
     upper = vec2(.479,.533);
     lower = vec2(.590,.575);
   }
-  float t = (x - range.x) / (range.y - range.x);
-  if (t < 0. || t > 1.) return surface;
-  float top = mix(upper.x, upper.y, t);
-  float y = (p.y - top) / (mix(lower.x, lower.y, t) - top);
-  if (portrait && y >= 1. && p.y < mix(.628,.596,t)) {
-    float edgeLight = 1. - smoothstep(.0005,.0019,p.y-mix(lower.x,lower.y,t));
+  float t = (x-range.x) / (range.y-range.x);
+  if (t < -.19 || t > 1.12) return surface;
+  float top = mix(upper.x,upper.y,t);
+  float bottom = mix(lower.x,lower.y,t);
+  float h = bottom - top;
+  float y = (p.y - top) / h;
+  if (y < -.31 || y > 1.85) return surface;
+  float plinth = portrait ? mix(.628,.596,t) : mix(.798,.698,t);
+  if (portrait && t >= 0. && t <= 1. && y >= 1. && p.y < plinth) {
+    float edgeLight = 1. - smoothstep(.0005,.0019,p.y-bottom);
     vec3 metal = vec3(.095,.086,.08) + surface * .105;
-    return mix(metal, vec3(.80) * (.67 + .34*tint(stop)),edgeLight);
+    surface = mix(metal, vec3(.80) * (.67 + .34*tint(stop)),edgeLight);
   }
+
+  // Distances are in local panel heights. The far corners shrink in
+  // perspective and stay attached to the sloping upper and lower edges.
+  float aspect = (range.y-range.x)*(portrait ? .46154 : 1.64)/h;
+  float d = roundedDisplay(vec2(t,y),aspect,portrait ? .098 : .078);
+  float softness = portrait ? .008 : .004;
+  float floorY = (p.y - plinth) / h;
+  float floorMask = smoothstep(-.035,.055,floorY) * (1.-smoothstep(.06,.48,floorY))
+                  * smoothstep(-.095,.13,t) * (1.-smoothstep(.85,1.05,t));
+  if (d > .275 && floorMask < .001) return surface;
   float u = t * (.5 - range.y) / (.5 - x);
-  vec2 frame = vec2(right ? 1. - u : u, y);
-  float distance = edge(frame);
-  if (distance <= 0.) return surface;
-  vec2 crop = clamp(frame, .008, .992);
+  vec2 crop = clamp(vec2(right ? 1.-u : u,y),.009,.991);
   if (portrait && (stop < .5 || right)) crop.x = .5 + (crop.x - .5) * .69;
   float slot = stop < .5 ? (right ? slides.y : slides.x) : (right ? slides.w : slides.z);
-  vec3 print = poster(slot, crop);
-  if (activePanel) {
-    float wipe = smoothstep(.10,1.,change.z) * 1.44 - .22;
-    float axis = right ? crop.x : 1.-crop.x;
-    float mixAmount = smoothstep(-.205,.205,wipe-axis);
-    print = mix(print,poster(change.y,crop),mixAmount);
-    print += .09 * exp(-pow(abs(wipe-axis)*17.,2.));
-  }
-  if (stop < .5) {
-    print = mix(vec3(luma(print)), print, .81) * vec3(1.,.886,.763);
-  } else {
-    print = mix(vec3(luma(print)), print, .77) * .89;
-  }
-  vec3 glass = vec3(.038,.034,.031) * (1. - y) + vec3(.025) * pow(1.-t,5.);
-  return mix(surface, print * .90 + glass, smoothstep(0., .009, distance));
+  float axis = right ? crop.x : 1.-crop.x;
+  float wipe = smoothstep(.10,1.,change.z) * 1.44 - .22;
+  float amount = activePanel ? smoothstep(-.205,.205,wipe-axis) : 0.;
+  vec3 spill = screenLight(slot,crop);
+  if (activePanel) spill = mix(spill,screenLight(change.y,crop),amount);
+  spill = displayColor(spill,stop);
+  spill = clamp(mix(vec3(luma(spill)),spill,1.65),0.,1.);
+  float pulse = activePanel ? exp(-abs(wipe-axis)*12.) : 0.;
+  spill *= 1. + pulse * .32;
+
+  // Layer the edge halo, brushed metal lip and a short floor reflection.
+  // Leave the plinth dark enough for project names to remain clear.
+  float falloff = max(0.,d);
+  float halo = .58*exp(-falloff*27.) + .25*exp(-falloff*11.);
+  halo *= (1.-smoothstep(.15,.275,d)) * (1.-.76*smoothstep(1.018,1.10,y));
+  float bounce = floorMask * (.19 + .40*luma(surface));
+  vec3 wall = surface + (1.-surface) * spill * (halo + bounce);
+  vec3 trim = vec3(.035,.032,.03) + spill*.14;
+  wall = mix(wall,trim,1.-smoothstep(.012-softness,.012+softness,d));
+  wall += (.22*spill + .024) * (1.-smoothstep(.001,.006,abs(d-.012)));
+  if (d > softness) return wall;
+
+  vec3 print = poster(slot,crop);
+  if (activePanel) print = mix(print,poster(change.y,crop),amount);
+  print = displayColor(print,stop);
+  // Slender LED module joints and light catching the glass perimeter.
+  float seam = abs(fract(u*4.+.5)-.5);
+  float join = (1.-smoothstep(.002,portrait ? .022 : .011,seam))
+              * smoothstep(.05,.1,u) * (1.-smoothstep(.90,.95,u));
+  print *= 1.-join*(portrait ? .12 : .20);
+  print += .085*pulse + vec3(.027,.024,.022) * (1.-y);
+  print += (.06 + .23*spill) * exp(-abs(d)*115.);
+  return mix(wall,print,1.-smoothstep(-softness,softness,d));
 }
 
 // The upper opening has much less parallax than the flanking exhibition
@@ -590,13 +638,27 @@ void main() {
   gl.enableVertexAttribArray(attr);
   gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0);
 
+  // Average each project down once. The shader reuses the result for
+  // the wall and platform throughout the ride, including display wipes.
+  const gallery = galleryTexture(images);
+  const lightMap = document.createElement("canvas");
+  lightMap.width = 36;
+  lightMap.height = 40;
+  const lightBrush = lightMap.getContext("2d");
+  lightBrush.imageSmoothingQuality = "high";
+  frames.forEach((_, slot) => {
+    const x = slot % 3;
+    const y = Math.floor(slot/3);
+    lightBrush.drawImage(gallery,x*2048/3,y*409.6,2048/3,409.6,x*12,y*8,12,8);
+  });
   const textures = {
     station: images.station,
     mobile: images.mobile,
     skylines: images.skylines,
     daylight: images.daylight,
     tunnel: images.tunnel,
-    gallery: galleryTexture(images),
+    gallery,
+    lightMap,
     vapour: noiseTexture()
   };
   Object.entries(textures).forEach(([name, source], index) => {
@@ -686,7 +748,8 @@ function placeTrain(state, sceneWidth) {
   const ground = point.y + (phone ? .32 : .93) * width;
   const height = width * 2.20 / .89 * (phone ? 6 / 13 * 9 / 16 : 1);
   // Scale about the horizon without rounding the train to layout pixels.
-  const scale = state.width / .211;
+  const scale = state.width / platformWidth;
+  scene.style.setProperty("--train-opacity",state.opacity.toFixed(5));
   const y = (ground - point.y) / height - .937;
   train.style.transform = "translate3d(-50%," + y * scale * 100 + "%,0) scale(" + scale + ")";
   const silver = smooth(academicZ - 3, academicZ - .2, state.distance);
@@ -727,7 +790,13 @@ async function start() {
   if (!draw) {
     canvas.hidden = true;
     scene.classList.add("still-mode");
-    displays.forEach(item => setCaption(item,0));
+    for (const item of displays) {
+      const glow = document.createElement("span");
+      glow.className = "spill";
+      glow.setAttribute("aria-hidden","true");
+      item.panel.append(glow);
+      setCaption(item,0);
+    }
   }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
