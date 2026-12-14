@@ -8,7 +8,7 @@
  const list=[...section.querySelectorAll('[data-level]')];
  const range=section.querySelector('input[type=range]');
  const output=section.querySelector('output');
- const nav=document.querySelector('.project-nav');
+ const nav=document.querySelector('.site-header');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  // Each component is an independent alpha layer. The service base stays fixed.
  const closed=[2445,2455,2575,2755,2245];
@@ -74,6 +74,8 @@
  addEventListener('resize',measure,{passive:true});
  addEventListener('load',measure);
  reduce.addEventListener('change',mode);
- new ResizeObserver(measure).observe(nav);
+ const layout=new ResizeObserver(measure);
+ layout.observe(nav);
+ layout.observe(document.querySelector('main'));
  mode();
 })();

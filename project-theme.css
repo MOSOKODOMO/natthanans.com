@@ -1,5 +1,7 @@
 /* Warm dark surfaces for the ten project pages. */
 :root {
+  --header-height: 72px;
+  scroll-padding-top: var(--header-height);
   --paper: var(--canvas);
   --ink: var(--text);
   --line: var(--rule);
@@ -9,13 +11,31 @@
   background: var(--canvas);
 }
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
   height: auto;
   margin-inline: var(--edge);
   padding: calc(env(safe-area-inset-top) + clamp(18px, 3.25vh, 44px)) 0;
 }
+/* Fill the gutters behind the header while keeping its rule inset. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--edge)) -1px;
+  z-index: -1;
+  background: var(--canvas);
+  pointer-events: none;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  border-bottom: 1px solid var(--rule);
+}
 .site-header [aria-current=page]::after { display: none; }
 .project-heading { padding-block: clamp(36px, 6.5vh, 84px) clamp(26px, 4.3vh, 50px); }
-.breadcrumb, .project-metadata dt, .eyebrow, .contact > .eyebrow,
+.breadcrumb, .project-metadata dt, .eyebrow,
 .project-edge-kicker {
   color: var(--accent);
   text-transform: uppercase;
@@ -46,13 +66,6 @@
   line-height: 1.55;
   color: #e1dcd4;
 }
-.project-nav {
-  background: #100f0ef2;
-  color: var(--secondary);
-}
-.project-nav > span { color: var(--text); }
-.project-nav a:hover, .project-nav a:focus-visible { color: var(--accent); }
-
 /* Gallery controls use light-on-dark ink independently of the old page palette. */
 .render-sequence {
   --paper: var(--text);
@@ -96,6 +109,9 @@
 :is(.north-level-list, .cam-level-list) li.is-lifting { color: var(--accent); }
 
 /* Keep the adjacent-project previews legible without bleaching the artwork. */
+@media (min-width: 961px) {
+  .project-edge-nav { top: var(--header-height); }
+}
 .project-edge-nav::before, .project-edge-nav::after { content: none; }
 .project-edge-trigger, .project-edge-preview {
   background: #191715f2;
@@ -107,15 +123,15 @@
   background: #25211e;
 }
 .project-edge-visit { color: var(--accent); }
-.contact {
-  border-top: 1px solid var(--rule);
-  background: var(--canvas);
-  color: var(--text);
+.project-footer {
+  margin-inline: var(--edge);
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
 }
-.contact h2 em { color: var(--accent); }
-.contact-bottom p, .footer-line { color: var(--secondary); }
-.email { border-color: #e5c29788; }
-.footer-line { border-color: var(--rule); font-size: .78rem; }
+.footer-line {
+  border-color: var(--rule);
+  color: var(--secondary);
+  font-size: .78rem;
+}
 @media (max-width: 960px) {
   .project-edge-nav { background: transparent; }
   .project-edge-trigger { background: #100f0ef2; }
@@ -132,8 +148,5 @@
   .project-title > p { margin-top: 14px; }
   .project-metadata { row-gap: 20px; column-gap: 16px; }
   .project-metadata dd { font-size: .85rem; }
-  .project-nav { gap: 16px; overflow-x: auto; white-space: nowrap; }
-  .contact h2 { font-size: clamp(2.45rem, 11vw, 4rem); }
-  .contact-bottom .email { font-size: min(5.6vw, 1.25rem); }
   .footer-line { font-size: .72rem; }
 }

@@ -3,10 +3,16 @@
    With JavaScript (.is-active) the stage pins to the screen and the renders
    turn on a ring: the one at the top is enlarged as the main view. */
 .render-sequence{position:relative;background:var(--ink);color:var(--paper)}
-.render-sequence.is-active{height:calc(100vh + (var(--frames) - 1) * 90vh + 40vh);height:calc(100svh + (var(--frames) - 1) * 90vh + 40vh)}
-.render-sequence.is-single{height:100vh;height:100svh}
+.render-sequence.is-active{
+  --screen:100vh;
+  --stage-height:calc(var(--screen) - var(--header-height, 0px));
+  --frame-step:.9;
+  --rest:.4;
+  height:calc(var(--stage-height) + var(--screen) * ((var(--frames) - 1) * var(--frame-step) + var(--rest)));
+}
+@supports (height:100svh){.render-sequence.is-active{--screen:100svh}}
 .rs-stage{position:relative}
-.is-active .rs-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.is-active .rs-stage{position:sticky;top:var(--header-height, 0px);height:var(--stage-height);overflow:hidden}
 
 /* Fallback: stacked renders */
 .rs-frame{margin:0;padding:24px var(--gutter)}
@@ -53,8 +59,7 @@
 @keyframes rs-hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 
 @media(max-width:700px){
- .render-sequence.is-active{height:calc(100vh + (var(--frames) - 1) * 70vh + 30vh);height:calc(100svh + (var(--frames) - 1) * 70vh + 30vh)}
- .render-sequence.is-single{height:100vh;height:100svh}
+ .render-sequence.is-active{--frame-step:.7;--rest:.3}
  .is-active .rs-glow{filter:blur(11px) saturate(1.6) brightness(.98)}
  .rs-captions{right:calc(var(--gutter) + 64px)}
  .rs-captions figcaption{display:block;font-size:12px}
@@ -69,8 +74,8 @@
 
 /* Returning visitors pass a single, unpinned screen. Exploration never adds
    the long scroll space back; only a fresh project visit resets that journey. */
-.render-sequence.is-active.is-complete{height:100vh;height:100svh}
-.is-complete .rs-stage{position:relative;touch-action:pan-y}
+.render-sequence.is-single,.render-sequence.is-complete{height:var(--stage-height)}
+.is-complete .rs-stage{position:relative;top:0;touch-action:pan-y}
 .is-complete .rs-hint{display:none}
 .rs-explore[hidden]{display:none}
 .rs-explore{position:absolute;z-index:73;left:50%;top:clamp(16px,3vh,28px);transform:translateX(-50%);padding:9px 14px;border:1px solid rgba(245,243,238,.35);border-radius:999px;color:var(--paper);background:rgba(36,36,36,.35);font-size:12px;letter-spacing:.03em;white-space:nowrap}

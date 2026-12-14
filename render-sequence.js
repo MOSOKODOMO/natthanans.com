@@ -9,6 +9,7 @@
 (() => {
  const sections = [...document.querySelectorAll('.render-sequence')];
  if (!sections.length) return;
+ const header = document.querySelector('.site-header');
  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ease = t => t * t * (3 - 2 * t);
@@ -56,7 +57,7 @@
   const openSelected = () => {
    const index = selectedIndex();
    const image = frames[index].querySelector('.rs-image');
-   const returnOffset = -section.getBoundingClientRect().top;
+   const returnOffset = geo.headerHeight - section.getBoundingClientRect().top;
    stopExploring();
    cancelAnimationFrame(raf);
    running = false; last = 0;
@@ -71,7 +72,7 @@
     onClose: () => {
      measure();
      target = cur = index;
-     const top = section.getBoundingClientRect().top + window.scrollY;
+     const top = section.getBoundingClientRect().top + window.scrollY - geo.headerHeight;
      window.scrollTo({ top: top + (completed ? returnOffset : index * geo.step), behavior: 'instant' });
      render(cur);
      viewing = false;
@@ -80,29 +81,31 @@
   };
 
   const measure = () => {
+   // Keep the stage, jump links and scroll distances aligned below the sticky header.
+   const headerHeight = header?.getBoundingClientRect().height || 0;
+   document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
    const W = stage.clientWidth, H = stage.clientHeight, mobile = W <= 700;
+   const step = (stage.getBoundingClientRect().height + headerHeight) * Number(getComputedStyle(section).getPropertyValue('--frame-step'));
    geo = mobile ? {
-    W, H, mobile,
+    W, H, mobile, headerHeight, step,
     heroW: W * 0.94, heroH: H * 0.34,
     heroX: W / 2, heroY: H * 0.28,
-    reelGap: H * 0.3,
-    step: 0.7 * window.innerHeight
+    reelGap: H * 0.3
    } : {
-    W, H, mobile,
+    W, H, mobile, headerHeight, step,
     heroW: Math.min(W * 0.62, H * 1.25), heroH: H * 0.7,
     heroX: W / 2, heroY: H * 0.45,
     cx: W / 2, cy: H * 0.55,
     rx: W * 0.37, ry: H * 0.33,
     side: 0.42,  // renders either side of the main one
-    thumb: 0.24, // renders at the bottom of the wheel
-    step: 0.9 * window.innerHeight
+    thumb: 0.24 // renders at the bottom of the wheel
    };
    frames.forEach(f => { f.style.width = geo.heroW + 'px'; f.style.height = geo.heroH + 'px'; });
   };
 
   // Scroll position -> wheel position (0 = first render in the main view).
   const readTarget = () => {
-   const travelled = -section.getBoundingClientRect().top;
+   const travelled = geo.headerHeight - section.getBoundingClientRect().top;
    section.classList.toggle('is-scrolled', travelled > 20);
    if (n < 2) return 0;
    const raw = clamp(travelled / geo.step, 0, n - 1);
@@ -211,13 +214,15 @@
    if (viewing || document.getElementById('image-dialog')?.open) return;
    if (completed) { stopExploring(); return; }
    const rect = section.getBoundingClientRect();
-   if (entered && rect.bottom <= 0) { finish(); return; }
-   if (rect.top < window.innerHeight && rect.bottom > 0) entered = true;
+   if (entered && rect.bottom <= geo.headerHeight) { finish(); return; }
+   if (rect.top < window.innerHeight && rect.bottom > geo.headerHeight) entered = true;
    target = readTarget();
    animate();
   };
   window.addEventListener('scroll', wake, { passive: true });
-  window.addEventListener('resize', () => { measure(); render(cur ?? 0); wake(); });
+  const resize = () => { measure(); render(cur ?? 0); wake(); };
+  window.addEventListener('resize', resize);
+  if (header) new ResizeObserver(resize).observe(header);
 
   // A parked mouse must not reactivate a gallery scrolling underneath it.
   // Require actual pointer movement, a short dwell and the visible main image.
@@ -300,7 +305,7 @@
     }
     if (completed) { startExploring('control'); target = nearestPosition(i); animate(); return; }
     if (!geo) return;
-    const top = section.getBoundingClientRect().top + window.scrollY;
+    const top = section.getBoundingClientRect().top + window.scrollY - geo.headerHeight;
     window.scrollTo({ top: top + i * geo.step, behavior: reduce.matches ? 'instant' : 'smooth' });
    });
   });
@@ -310,7 +315,7 @@
    if (!t) return;
    e.preventDefault();
    // Jump straight past the wheel instead of turning through every render.
-   window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+   window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - geo.headerHeight, behavior: 'instant' });
    finish();
    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
    t.focus({ preventScroll: true });
@@ -325,7 +330,7 @@
   // A browser Back/Forward restoration is a new project visit too.
   window.addEventListener('pageshow', e => {
    if (!e.persisted) return;
-   const below = section.getBoundingClientRect().bottom <= 0;
+   const below = section.getBoundingClientRect().bottom <= geo.headerHeight;
    completed = false; entered = false;
    stopExploring(); explore.hidden = true;
    changeHeight(false, below);
