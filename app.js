@@ -2,7 +2,21 @@
  const slides=[...document.querySelectorAll('.carousel-slide')];let current=0;
  const setSlide=(idx)=>{current=(idx+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.remove('is-current','is-next','is-prev');if(i===current)s.classList.add('is-current');if(i===(current+1)%slides.length)s.classList.add('is-next');if(i===(current-1+slides.length)%slides.length)s.classList.add('is-prev');s.setAttribute('aria-hidden',i===current?'false':'true');s.querySelector('a').tabIndex=i===current?0:-1});const d=window.PORTFOLIO_SLIDES[current];const title=document.getElementById('slide-title');title.textContent=d.title;title.href=d.href;document.getElementById('slide-meta').textContent=d.meta;document.getElementById('slide-note').textContent=d.note;document.getElementById('slide-count').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')};
  if(slides.length){document.getElementById('prev-slide').addEventListener('click',()=>setSlide(current-1));document.getElementById('next-slide').addEventListener('click',()=>setSlide(current+1));slides.forEach((s,i)=>s.addEventListener('click',e=>{if(i!==current){e.preventDefault();setSlide(i)}}));let startX=0;const stage=document.querySelector('.carousel');stage.addEventListener('touchstart',e=>startX=e.changedTouches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>60)setSlide(current+(dx<0?1:-1))},{passive:true})}
- const filters=[...document.querySelectorAll('[data-filter]')];filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>{b.classList.toggle('is-active',b===btn);b.setAttribute('aria-pressed',b===btn?'true':'false')});let count=0;document.querySelectorAll('.project-card').forEach(card=>{card.hidden=btn.dataset.filter!=='All'&&card.dataset.category!==btn.dataset.filter;if(!card.hidden)count++});document.getElementById('filter-count').textContent=count+' project'+(count===1?'':'s')}));
+ const filters = [...document.querySelectorAll('[data-filter]')];
+ filters.forEach(button => button.addEventListener('click', () => {
+   filters.forEach(other => {
+     other.classList.toggle('is-active', other === button);
+     other.setAttribute('aria-pressed', String(other === button));
+   });
+   const filter = button.dataset.filter;
+   let count = 0;
+   document.querySelectorAll('.project-card').forEach(card => {
+     const categories = card.dataset.category.split(/\s+/);
+     card.hidden = filter !== 'All' && !categories.includes(filter);
+     if (!card.hidden) count++;
+   });
+   document.getElementById('filter-count').textContent = count + (count === 1 ? ' project' : ' projects');
+ }));
  const tabs=[...document.querySelectorAll('[role=tab]')];const activate=(tab)=>{tabs.forEach(t=>{const selected=t===tab;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!selected})};tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(t));t.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();activate(tabs[next]);tabs[next].focus()})});
  // One image-only viewer shared by every page.
  const dialog=document.getElementById('image-dialog');
