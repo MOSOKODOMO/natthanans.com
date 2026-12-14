@@ -1,11 +1,4 @@
-/* Render wheel: on laptops the project's renders sit on a ring around a large
-   main view; on phones they form a vertical reel. Scrolling turns the wheel:
-   down brings the next render (right / below) into the main view, up goes back.
-   The motion eases towards the scroll position, so mouse-wheel steps glide
-   instead of jumping. Each main view casts its ambient glow.
-   The first visit uses native scrolling. Once passed, the gallery contracts
-   to one static screen. Deliberate centre-image exploration can turn it again
-   without reinstating the long scroll. This state lasts only for this visit. */
+/* Project galleries use one screen in normal page flow. Image navigation never consumes vertical scrolling. */
 (() => {
  const sections = [...document.querySelectorAll('.render-sequence')];
  if (!sections.length) return;
@@ -22,9 +15,8 @@
   const n = frames.length;
   if (!n) return;
   const wrap = value => ((value % n) + n) % n;
-  const selectedIndex = () => wrap(Math.round(cur ?? target));
+  const selectedIndex = () => wrap(Math.round(cur));
   const nearestPosition = index => target + ((index - wrap(target) + n * 1.5) % n - n / 2);
-  section.style.setProperty('--frames', n);
   section.classList.add('is-active');
   if (n === 1) section.classList.add('is-single');
 
@@ -42,57 +34,36 @@
   const count = section.querySelector('.rs-current');
   const bar = section.querySelector('.rs-progress span');
   const skip = section.querySelector('.rs-skip');
-  let geo = null, cur = null, target = 0, running = false, last = 0, raf = 0;
-  let completed = false, entered = false, exploring = null, hoverTimer = 0;
-  let pointerDistance = 0, point = null, touchStart = null, suppressImageClickUntil = 0;
-  const explore = document.createElement('button');
-  explore.type = 'button';
-  explore.className = 'rs-explore';
-  explore.textContent = 'Explore images';
-  explore.hidden = true;
-  explore.setAttribute('aria-pressed', 'false');
-  explore.title = 'Scroll over the centre image or use arrow keys to explore. Escape returns to page scrolling.';
-  stage.append(explore);
-  let viewing = false;
+  let geo, cur = 0, target = 0, last = 0, raf = 0;
+  let touchStart = null, suppressImageClickUntil = 0;
+
   const openSelected = () => {
    const index = selectedIndex();
    const image = frames[index].querySelector('.rs-image');
-   const returnOffset = geo.headerHeight - section.getBoundingClientRect().top;
-   stopExploring();
    cancelAnimationFrame(raf);
-   running = false; last = 0;
+   raf = last = 0;
    target = cur = index;
    render(cur);
-   viewing = true;
    document.dispatchEvent(new CustomEvent('portfolio:open-image', { detail: {
     src: image.currentSrc || image.src,
     alt: image.alt,
     opener: frames[index],
     fullscreen: true,
-    onClose: () => {
-     measure();
-     target = cur = index;
-     const top = section.getBoundingClientRect().top + window.scrollY - geo.headerHeight;
-     window.scrollTo({ top: top + (completed ? returnOffset : index * geo.step), behavior: 'instant' });
-     render(cur);
-     viewing = false;
-    }
+    onClose: resize
    }}));
   };
 
   const measure = () => {
-   // Keep the stage, jump links and scroll distances aligned below the sticky header.
    const headerHeight = header?.getBoundingClientRect().height || 0;
    document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
    const W = stage.clientWidth, H = stage.clientHeight, mobile = W <= 700;
-   const step = (stage.getBoundingClientRect().height + headerHeight) * Number(getComputedStyle(section).getPropertyValue('--frame-step'));
    geo = mobile ? {
-    W, H, mobile, headerHeight, step,
+    H, mobile, headerHeight,
     heroW: W * 0.94, heroH: H * 0.34,
     heroX: W / 2, heroY: H * 0.28,
     reelGap: H * 0.3
    } : {
-    W, H, mobile, headerHeight, step,
+    H, mobile, headerHeight,
     heroW: Math.min(W * 0.62, H * 1.25), heroH: H * 0.7,
     heroX: W / 2, heroY: H * 0.45,
     cx: W / 2, cy: H * 0.55,
@@ -103,24 +74,13 @@
    frames.forEach(f => { f.style.width = geo.heroW + 'px'; f.style.height = geo.heroH + 'px'; });
   };
 
-  // Scroll position -> wheel position (0 = first render in the main view).
-  const readTarget = () => {
-   const travelled = geo.headerHeight - section.getBoundingClientRect().top;
-   section.classList.toggle('is-scrolled', travelled > 20);
-   if (n < 2) return 0;
-   const raw = clamp(travelled / geo.step, 0, n - 1);
-   const k = Math.min(Math.floor(raw), n - 2);
-   // Rest on each render, then turn to the next one.
-   return k + ease(clamp((raw - k - 0.15) / 0.7, 0, 1));
-  };
-
   const render = p => {
    const slot = (Math.PI * 2) / Math.max(n, 2);
    frames.forEach((f, i) => {
     let near, x, y, s, o, depth;
     if (geo.mobile) {
      // Vertical reel: renders stacked down the screen, the top one is main.
-     const d = completed ? wrap(i - p + 1) - 1 : i - p;
+     const d = wrap(i - p + 1) - 1;
      near = ease(clamp(1 - Math.abs(d), 0, 1));
      x = geo.heroX;
      y = geo.heroY + d * geo.reelGap;
@@ -138,6 +98,8 @@
      y = lerp(geo.cy - geo.ry * Math.cos(a), geo.heroY, near);
      s = lerp(lerp(geo.side, geo.thumb, back), 1, near);
      o = lerp(lerp(0.9, 0.6, back), 1, near);
+     // Keep the lower thumbnails clear of the caption.
+     y = Math.min(y, geo.H - Math.min(68, geo.H * 0.15) - geo.heroH * s / 2);
      depth = Math.abs(a) * 4;
     }
     f.style.transform = `translate3d(${(x - geo.heroW / 2).toFixed(2)}px, ${(y - geo.heroH / 2).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
@@ -152,148 +114,71 @@
    });
    const index = wrap(Math.round(p));
    if (count) count.textContent = String(index + 1).padStart(2, '0');
-   if (bar) bar.style.transform = `scaleX(${n > 1 ? (completed ? index : p) / (n - 1) : 1})`;
+   if (bar) bar.style.transform = `scaleX(${n > 1 ? index / (n - 1) : 1})`;
   };
 
   const tick = now => {
    const dt = Math.min(64, now - (last || now));
    last = now;
    const k = reduce.matches ? 1 : 1 - Math.exp(-dt / SMOOTH_MS);
-   cur = cur === null ? target : cur + (target - cur) * k;
+   cur += (target - cur) * k;
    if (Math.abs(target - cur) < 0.0008) cur = target;
    render(cur);
    if (cur !== target) raf = requestAnimationFrame(tick);
    else {
     // Keep the phase bounded without changing the ring's visible position.
-    if (completed) target = cur = wrap(target);
-    running = false; last = 0;
+    target = cur = wrap(target);
+    raf = last = 0;
    }
   };
-  const animate = () => {
-   if (!running) { running = true; raf = requestAnimationFrame(tick); }
+  const goTo = position => {
+   target = position;
+   if (!raf) raf = requestAnimationFrame(tick);
   };
-  const stopExploring = () => {
-   clearTimeout(hoverTimer);
-   hoverTimer = 0;
-   pointerDistance = 0;
-   exploring = null;
-   section.classList.remove('is-exploring');
-   explore.setAttribute('aria-pressed', 'false');
-   explore.textContent = 'Explore images';
-  };
-  const startExploring = source => {
-   if (!completed || n < 2) return;
-   exploring = source;
-   section.classList.add('is-exploring');
-   explore.setAttribute('aria-pressed', 'true');
-   explore.textContent = geo.mobile ? 'Swipe to explore' : 'Scroll or ← → to explore';
-  };
+  const step = direction => goTo(target + direction);
 
-  // Change the height only off screen, compensating for the removed space.
-  // Disabling browser anchoring briefly prevents a second scroll adjustment.
-  const changeHeight = (compact, preserveBelow) => {
-   const y = window.scrollY, oldHeight = section.offsetHeight;
-   const root = document.documentElement, anchoring = root.style.overflowAnchor;
-   root.style.overflowAnchor = 'none';
-   section.classList.toggle('is-complete', compact);
-   if (preserveBelow) window.scrollTo({ top: y + section.offsetHeight - oldHeight, behavior: 'instant' });
-   requestAnimationFrame(() => { root.style.overflowAnchor = anchoring; });
-  };
-  const finish = () => {
-   if (completed || n < 2) return;
-   completed = true;
-   stopExploring();
-   cancelAnimationFrame(raf);
-   running = false; last = 0;
-   target = cur = n - 1;
-   render(cur);
-   changeHeight(true, true);
-   explore.hidden = false;
-  };
-  const wake = () => {
-   if (viewing || document.getElementById('image-dialog')?.open) return;
-   if (completed) { stopExploring(); return; }
-   const rect = section.getBoundingClientRect();
-   if (entered && rect.bottom <= geo.headerHeight) { finish(); return; }
-   if (rect.top < window.innerHeight && rect.bottom > geo.headerHeight) entered = true;
-   target = readTarget();
-   animate();
-  };
-  window.addEventListener('scroll', wake, { passive: true });
-  const resize = () => { measure(); render(cur ?? 0); wake(); };
-  window.addEventListener('resize', resize);
-  if (header) new ResizeObserver(resize).observe(header);
-
-  // A parked mouse must not reactivate a gallery scrolling underneath it.
-  // Require actual pointer movement, a short dwell and the visible main image.
-  const inCentre = (x, y, imageOnly = false) => {
-   const r = imageOnly ? frames[selectedIndex()].querySelector('.rs-image').getBoundingClientRect() : stage.getBoundingClientRect();
-   const left = imageOnly ? r.left + r.width * .05 : r.left + geo.heroX - geo.heroW / 2;
-   const right = imageOnly ? r.right - r.width * .05 : left + geo.heroW;
-   const top = imageOnly ? r.top + r.height * .05 : r.top + geo.heroY - geo.heroH / 2;
-   const bottom = imageOnly ? r.bottom - r.height * .05 : top + geo.heroH;
-   return x > left && x < right && y > Math.max(0, top) && y < Math.min(window.innerHeight, bottom);
-  };
-  stage.addEventListener('pointermove', e => {
-   if (!completed || e.pointerType !== 'mouse') return;
-   const moved = point ? Math.hypot(e.clientX - point.x, e.clientY - point.y) : Math.hypot(e.movementX, e.movementY);
-   point = { x: e.clientX, y: e.clientY };
-   if (!inCentre(point.x, point.y)) {
-    if (exploring !== 'control') stopExploring();
-    return;
-   }
-   if (moved < 1 || exploring) return;
-   pointerDistance += moved;
-   if (pointerDistance < 8 || hoverTimer) return;
-   hoverTimer = setTimeout(() => {
-    hoverTimer = 0;
-    if (point && inCentre(point.x, point.y)) startExploring('pointer');
-   }, 220);
-  }, { passive: true });
-  stage.addEventListener('pointerleave', () => { point = null; stopExploring(); });
-  stage.addEventListener('wheel', e => {
-   if (!completed || !exploring || e.ctrlKey || !inCentre(e.clientX, e.clientY)) return;
-   const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? geo.H : 1;
-   const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-   if (!delta) return;
-   e.preventDefault();
-   // Continuous phase crosses last/first in either direction without reversing
-   // through the whole gallery. Leaving the centre still releases page scroll.
-   target += delta * unit / geo.step;
-   animate();
-  }, { passive: false });
-  explore.addEventListener('click', () => exploring ? stopExploring() : startExploring('control'));
-  explore.addEventListener('keydown', e => {
-   let next;
-   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = Math.round(target) - 1;
-   else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = Math.round(target) + 1;
-   else if (e.key === 'Home') next = nearestPosition(0);
-   else if (e.key === 'End') next = nearestPosition(n - 1);
-   else return;
-   e.preventDefault(); startExploring('control'); target = next; animate();
-  });
-  explore.addEventListener('blur', stopExploring);
-  window.addEventListener('keydown', e => { if (e.key === 'Escape') stopExploring(); });
-  stage.addEventListener('pointerdown', e => {
-   if (completed && e.pointerType === 'touch' && inCentre(e.clientX, e.clientY)) touchStart = { x: e.clientX, y: e.clientY };
-  }, { passive: true });
-  stage.addEventListener('pointercancel', () => { touchStart = null; });
-  stage.addEventListener('pointerup', e => {
-   if (!touchStart) return;
-   const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
-   touchStart = null;
-   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-    suppressImageClickUntil = Date.now() + 400;
-    startExploring('control'); target = Math.round(target) + (dx < 0 ? 1 : -1); animate();
-   }
-  }, { passive: true });
+  if (n > 1) {
+   const controls = document.createElement('div');
+   controls.className = 'rs-controls';
+   const addArrow = (direction, label) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.textContent = direction < 0 ? '←' : '→';
+    button.addEventListener('click', () => step(direction));
+    controls.append(button);
+   };
+   addArrow(-1, 'Previous image');
+   addArrow(1, 'Next image');
+   stage.insertBefore(controls, stage.firstChild);
+   stage.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+    else return;
+    e.preventDefault();
+   });
+   stage.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' && e.isPrimary) touchStart = { x: e.clientX, y: e.clientY };
+   }, { passive: true });
+   stage.addEventListener('pointercancel', () => { touchStart = null; });
+   stage.addEventListener('pointerup', e => {
+    if (!touchStart || !e.isPrimary) return;
+    const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+     suppressImageClickUntil = Date.now() + 400;
+     step(dx < 0 ? 1 : -1);
+    }
+   }, { passive: true });
+  }
 
   // Side images turn the wheel; the centre image opens the viewer.
   frames.forEach((f, i) => {
    f.setAttribute('role', 'button');
    f.setAttribute('aria-label', (f.querySelector('.rs-image')?.alt || 'Project image') + ' — view fullscreen');
    f.addEventListener('keydown', e => {
-    if (f.classList.contains('is-main') && (e.key === 'Enter' || e.key === ' ')) {
+    if (e.key === 'Enter' || e.key === ' ') {
      e.preventDefault(); openSelected();
     }
    });
@@ -303,10 +188,7 @@
      if (e.target === f.querySelector('.rs-image')) openSelected();
      return;
     }
-    if (completed) { startExploring('control'); target = nearestPosition(i); animate(); return; }
-    if (!geo) return;
-    const top = section.getBoundingClientRect().top + window.scrollY - geo.headerHeight;
-    window.scrollTo({ top: top + i * geo.step, behavior: reduce.matches ? 'instant' : 'smooth' });
+    goTo(nearestPosition(i));
    });
   });
 
@@ -314,27 +196,14 @@
    const t = document.querySelector(skip.getAttribute('href'));
    if (!t) return;
    e.preventDefault();
-   // Jump straight past the wheel instead of turning through every render.
    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - geo.headerHeight, behavior: 'instant' });
-   finish();
    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
    t.focus({ preventScroll: true });
   });
 
-  measure();
-  target = readTarget();
-  cur = target;
-  render(cur);
-  wake();
-
-  // A browser Back/Forward restoration is a new project visit too.
-  window.addEventListener('pageshow', e => {
-   if (!e.persisted) return;
-   const below = section.getBoundingClientRect().bottom <= geo.headerHeight;
-   completed = false; entered = false;
-   stopExploring(); explore.hidden = true;
-   changeHeight(false, below);
-   measure(); target = cur = readTarget(); render(cur);
-  });
+  const resize = () => { measure(); render(cur); };
+  resize();
+  window.addEventListener('resize', resize);
+  if (header) new ResizeObserver(resize).observe(header);
  });
 })();

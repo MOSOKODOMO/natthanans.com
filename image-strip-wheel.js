@@ -3,9 +3,10 @@
   if (!stage || !previous || !next || length < 2) return;
   let accumulated = 0, lastEvent = 0, lastStep = -Infinity, direction = 0;
   stage.addEventListener('wheel', event => {
-   // Only images capture the wheel; headings, gaps and controls keep page scrolling.
+   // Only explicit horizontal gestures turn a strip. Vertical motion always scrolls the page.
    if (event.ctrlKey || event.defaultPrevented || !event.target.closest('img')) return;
-   const raw = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+   if (!event.shiftKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
+   const raw = event.deltaX || event.deltaY;
    if (!Number.isFinite(raw) || raw === 0) return;
    const delta = raw * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
    const now = performance.now(), sign = Math.sign(delta);

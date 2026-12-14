@@ -1,18 +1,15 @@
 /* Render wheel for project openings.
    Without JavaScript the renders simply stack in the page.
-   With JavaScript (.is-active) the stage pins to the screen and the renders
-   turn on a ring: the one at the top is enlarged as the main view. */
+   With JavaScript the gallery occupies a single screen below the header. */
 .render-sequence{position:relative;background:var(--ink);color:var(--paper)}
-.render-sequence.is-active{
-  --screen:100vh;
-  --stage-height:calc(var(--screen) - var(--header-height, 0px));
-  --frame-step:.9;
-  --rest:.4;
-  height:calc(var(--stage-height) + var(--screen) * ((var(--frames) - 1) * var(--frame-step) + var(--rest)));
-}
-@supports (height:100svh){.render-sequence.is-active{--screen:100svh}}
 .rs-stage{position:relative}
-.is-active .rs-stage{position:sticky;top:var(--header-height, 0px);height:var(--stage-height);overflow:hidden}
+.is-active .rs-stage{
+  height:calc(100vh - var(--header-height, 0px));
+  height:calc(100svh - var(--header-height, 0px));
+  overflow:hidden;
+  isolation:isolate;
+  touch-action:pan-y pinch-zoom;
+}
 
 /* Fallback: stacked renders */
 .rs-frame{margin:0;padding:24px var(--gutter)}
@@ -45,42 +42,55 @@
 .rs-count{position:absolute;right:0;bottom:12px;font-size:13px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .rs-progress{height:1px;background:rgba(245,243,238,.25)}
 .rs-progress span{display:block;height:100%;width:100%;background:var(--paper);transform:scaleX(0);transform-origin:left;will-change:transform}
-.is-single .rs-ui,.is-single .rs-hint{display:none}
+.is-single .rs-ui{display:none}
 
 .rs-skip{display:none}
 .is-active .rs-skip{display:inline-flex;align-items:center;gap:10px;position:absolute;top:clamp(16px,3vh,28px);right:var(--gutter);z-index:73;padding:10px 16px;border:1px solid rgba(245,243,238,.55);border-radius:999px;background:rgba(36,36,36,.55);color:var(--paper);font-size:13px;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s}
 .is-active .rs-skip:hover,.is-active .rs-skip:focus-visible{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .is-active .rs-skip:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
-.rs-hint{display:none}
-.is-active .rs-hint{display:block;z-index:72;position:absolute;left:50%;top:clamp(20px,3.4vh,32px);transform:translateX(-50%);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#d8d5cd;transition:opacity .4s;pointer-events:none}
-.is-active .rs-hint::after{content:"";display:block;width:1px;height:22px;margin:8px auto 0;background:currentColor;animation:rs-hint 1.8s ease-in-out infinite}
-.render-sequence.is-scrolled .rs-hint{opacity:0}
-@keyframes rs-hint{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+/* Direct controls leave the page free to scroll, even over the main image. */
+.rs-controls{
+  position:absolute;
+  z-index:73;
+  top:clamp(16px,3vh,28px);
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  background:rgba(36,36,36,.48);
+  border:1px solid rgba(245,243,238,.4);
+  border-radius:999px;
+}
+.rs-controls button{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:40px;
+  padding:0;
+  font-size:20px;
+  line-height:1;
+  color:var(--paper);
+  border-radius:999px 0 0 999px;
+  transition:background .2s;
+}
+.rs-controls button+button{border-radius:0 999px 999px 0;border-left:1px solid rgba(245,243,238,.25)}
+.rs-controls button:hover,.rs-controls button:focus-visible{background:#ffffff21}
+.rs-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 @media(max-width:700px){
- .render-sequence.is-active{--frame-step:.7;--rest:.3}
+ .rs-controls{left:var(--gutter);transform:none}
+ .rs-controls button{width:44px;height:36px}
  .is-active .rs-glow{filter:blur(11px) saturate(1.6) brightness(.98)}
  .rs-captions{right:calc(var(--gutter) + 64px)}
  .rs-captions figcaption{display:block;font-size:12px}
  .rs-captions figcaption span{display:block;margin-top:4px}
  .is-active .rs-count{font-size:12px}
  .is-active .rs-skip{font-size:12px;padding:8px 13px}
- .is-active .rs-hint{display:none}
-}
-@media(prefers-reduced-motion:reduce){
- .is-active .rs-hint::after{animation:none}
 }
 
-/* Returning visitors pass a single, unpinned screen. Exploration never adds
-   the long scroll space back; only a fresh project visit resets that journey. */
-.render-sequence.is-single,.render-sequence.is-complete{height:var(--stage-height)}
-.is-complete .rs-stage{position:relative;top:0;touch-action:pan-y}
-.is-complete .rs-hint{display:none}
-.rs-explore[hidden]{display:none}
-.rs-explore{position:absolute;z-index:73;left:50%;top:clamp(16px,3vh,28px);transform:translateX(-50%);padding:9px 14px;border:1px solid rgba(245,243,238,.35);border-radius:999px;color:var(--paper);background:rgba(36,36,36,.35);font-size:12px;letter-spacing:.03em;white-space:nowrap}
-.rs-explore:hover,.rs-explore:focus-visible,.is-exploring .rs-explore{background:rgba(36,36,36,.65);border-color:rgba(245,243,238,.7)}
-@media(max-width:700px){.rs-explore{left:var(--gutter);transform:none;font-size:11px;padding:8px 10px}}
+@media(max-width:350px){
+ .is-active .rs-skip{padding-inline:9px;gap:5px;letter-spacing:0;font-size:11px}
+}
 
 /* The centre image opens directly; side images still turn the wheel. */
 .is-active .rs-frame.is-main .rs-image{cursor:zoom-in}
