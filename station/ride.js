@@ -431,68 +431,94 @@ vec3 tunnelView(vec2 ray, float depth, float localHit) {
   return mix(steel, haze, fade * .78);
 }
 
-// The steel rails and sleepers occupy the same ground plane across the
-// whole journey. Tiling takes place along world Z, never in screen space.
+// The gauge is fixed in angular coordinates, so every steel edge converges
+// on the vanishing point independently of scroll position. Only the ties,
+// wet paving and reflected pools of light translate in world space.
+uniform vec2 framePixel;
+uniform float travelPerFrame;
+
+float band(float x, float center, float radius, float feather) {
+  return 1. - smoothstep(max(0.,radius-feather),radius+feather,abs(x-center));
+}
+
 vec3 trackBed(vec2 ray, float slope) {
-  if (portrait) {
-    // The rail bed continues below the first screenful on tall phones.
-    // Tile at fixed intervals in track coordinates, keeping the gauge
-    // constant all the way through both tunnel portals.
-    vec2 floorRay = vec2(ray.x,ray.y / 3.1);
-    float z = .255 / floorRay.y;
-    float along = mod(z + cameraZ * .74 - .61, .51);
-    vec2 surface = floorRay * z;
-    float world = cameraZ + .53*z + .36;
-    float group = step(exitZ,world);
-    vec3 rail = stationColor(vp + surface / (.61 + along), group);
-    if (along < .065) {
-      vec3 last = stationColor(vp + surface / (1.12 + along), group);
-      rail = mix(last,rail,smoothstep(.0,.065,along));
+  float y = max(.001, portrait ? ray.y / 3.1 : ray.y);
+  float depth = .27 / y;
+  float side = ray.x / ray.y;
+  float across = abs(side);
+  float z = depth + cameraZ * .32;
+  float pixel = max(.0003, (.66 * framePixel.x + slope * framePixel.y) / y);
+  float pitch = .088;
+  float footprint = (depth * framePixel.y / y + travelPerFrame * .32) / pitch;
+  float detail = 1. - smoothstep(.15,.88,footprint);
+  float aa = .015 + min(.23,footprint * .39);
+  float cycle = fract(z / pitch + .13);
+  float joint = abs(cycle - .5);
+  float panel = abs(fract(cycle * 2.) - .5);
+  float light = .5 + .5 * cos((z - .09) * 9.5);
+  float silver = smoothstep(entry-.3, exitZ-.45, cameraZ);
+  vec3 glow = mix(vec3(1.,.685,.46),vec3(.89,.91,.96),silver);
+
+  // Wet ballast and concrete. The sheen stays parallel to the rails.
+  // The two noise scales only supply surface grain, never rail position.
+  vec2 plane = vec2(side,z);
+  vec2 grain = texture2D(vapour,plane * vec2(2.55,3.25)).rg - .5;
+  vec2 wet = texture2D(vapour,plane * vec2(.36,.59)).rg - .5;
+  float grit = (grain.x * .072 + wet.x * .033) * detail;
+  float sheen = (.11 + .9 * light) * (.7 + detail * (.68 * wet.y + .57 * grain.y));
+  float streaks = .44 * band(across,.104,.012,.024)
+                + .085 * band(across,.104,.055,.054)
+                + .17 * band(across,.0,.008,.012)
+                + .43 * band(across,.489,.016,.032)
+                + .19 * band(across,.451,.013,.014);
+  vec3 bed = vec3(.111,.105,.112) + grit + glow * streaks * sheen;
+  bed *= 1. - .42 * smoothstep(.18,.25,across) * (1.-smoothstep(.37,.43,across));
+  bed *= 1. - .45 * band(across,0.,.0018,pixel);
+  // Smooth periodic joints. Average the fine grooves when their spacing
+  // falls below a pixel or the camera passes several in one frame.
+  float lip = band(panel,.415,.026,aa);
+  float seam = smoothstep(.43-aa,.48+aa,panel);
+  bed += glow * lip * .07 * detail;
+  bed *= 1. - .72 * seam * detail;
+  float seat = band(across,.321,.092,pixel);
+  float block = band(joint,0.,.325,aa);
+  float bracket = band(across,.323,.071,pixel);
+  vec3 tie = vec3(.046,.043,.045) + grit * .6;
+  tie += glow * (.065 + .042 * wet.y) * smoothstep(.10,.18,cycle);
+  tie += glow * .12 * band(cycle,.22,.024,aa);
+  tie *= 1. - .68 * bracket * band(joint,0.,.21,aa);
+  float bolt = length(vec2((abs(across-.323)-.052) * 72., (cycle-.49)*10.));
+  tie += glow * (.26 * band(bolt,.64,.16,.2) + .065) * (1.-smoothstep(.7,1.,bolt));
+  bed = mix(bed, mix(vec3(.068),tie,detail),seat * mix(.69,block,detail));
+
+  // Continuous, raised steel section. Ties and bolts pass underneath.
+  float r = across - .323;
+  vec3 rail = vec3(.042,.038,.041) + glow * (.035 + .035 * light);
+  rail += glow * (.12 + .12 * light) * smoothstep(-.026,-.001,r);
+  rail *= 1. - .65 * band(r,-.016,.009,pixel);
+  rail += glow * (.24 + .26 * light) * band(r,.006,.009,pixel);
+  rail += glow * .52 * band(r,.013,.0017,pixel);
+  rail += glow * .25 * band(r,-.029,.0016,pixel);
+  rail *= 1. - .55 * smoothstep(.017,.025,r);
+  bed = mix(bed,rail,band(r,0.,.031,pixel));
+
+  // Keep the photographed platform lip registered to its own perspective.
+  // Its material has no repeated image boundary as the camera advances.
+  if (across > .49) {
+    vec3 edge;
+    if (portrait) {
+      vec2 p = vp + vec2(ray.x,y);
+      edge = mix(stationColor(p,0.),stationColor(p,1.),silver);
+    } else {
+      vec2 p = vec2(.5,.583) + vec2(side,1.) * y * .965;
+      edge = texture2D(tunnel,p).rgb;
+      edge = mix(edge,vec3(luma(edge))*.84,silver);
+      edge *= 1. - .52 * smoothstep(1.14,1.23,slope);
     }
-    // Beyond the gauge the vanishing lines hit the side platforms.
-    // Keep those specular reflections on their own plane so they cannot
-    // clamp against the outermost pixel of a repeating sleeper.
-    if (slope > .32) {
-      float phase = fract(cameraZ * .64);
-      float amount = .3 * min(floorRay.y * 4., 1.);
-      vec3 wall = stationColor(vp + floorRay / (1. + phase * amount),group);
-      vec3 following = stationColor(vp + floorRay / (1. + fract(phase + .5) * amount),group);
-      vec3 gutter = mix(following,wall,1.-abs(phase*2.-1.));
-      rail = mix(rail,gutter,smoothstep(.32,.38,slope));
-    }
-    return rail;
+    edge *= .86 + .12 * light + grit;
+    bed = mix(bed,edge,smoothstep(.49,.57,across));
   }
-  float depth = .27 / ray.y;
-  float axial = cameraZ + depth;
-  float tie = mod(axial - .69, .445);
-  vec2 plane = vec2(ray.x * depth, .27);
-  vec2 pivot = vec2(.5, mix(.586, .567, smoothstep(.84, 1., slope)));
-  vec3 bed = texture2D(tunnel, pivot + plane / (.69 + tie)).rgb;
-  if (tie < .044) {
-    vec3 previous = texture2D(tunnel, pivot + plane / (1.135 + tie)).rgb;
-    bed = mix(previous, bed, smoothstep(.0, .044, tie));
-  }
-  float travellingLight = .5 + .5 * cos((axial - entry) * 6.283185 / bay);
-  float local = axial;
-  float outside = 1. - smoothstep(entry - 1.4, entry, local)
-                + smoothstep(exitZ - .8, exitZ, local);
-  float edgeLight = smoothstep(.97, 1.14, slope);
-  vec3 reflectedLight = ambient(axial);
-  vec3 strip = (reflectedLight + vec3(.11)) * max(bed.r, bed.b);
-  strip *= .65 + .32 * smoothstep(.65,.98,bed.r);
-  strip = mix(strip, vec3(.98,.74,.64), .40 * smoothstep(.69,.96,bed.r));
-  vec3 whiteStrip = mix(vec3(.61,.48,.41), vec3(1.,.945,.87), smoothstep(.58,.95,bed.r));
-  strip = mix(whiteStrip * max(bed.r, bed.b), strip, smoothstep(entry - 1.7,entry -.1, axial));
-  bed = mix(bed, strip, outside * edgeLight);
-  // Preserve the bright platform line and suppress tiled specular repeats
-  // outside the service strip.
-  float fringe = smoothstep(1.14,1.23,slope);
-  bed *= 1. - fringe * .48;
-  if (axial > exitZ - 2.) {
-    bed = mix(bed, vec3(luma(bed)) * .84, smoothstep(exitZ-2.,exitZ,axial));
-  }
-  bed *= .76 + .10 * travellingLight + .23 * reflectedLight;
-  return bed;
+  return mix(bed,ambient(cameraZ)*.28,smoothstep(2.,9.,depth));
 }
 
 // Soft shafts widen with distance from the uplights. The drifting mist
@@ -583,7 +609,7 @@ void main() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-    if (name === "gallery") {
+    if (name === "gallery" || name === "vapour") {
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     }
@@ -594,6 +620,10 @@ void main() {
   const isPortrait = gl.getUniformLocation(program, "portrait");
   const phase = gl.getUniformLocation(program, "time");
   const camera = gl.getUniformLocation(program, "cameraZ");
+  const framePixel = gl.getUniformLocation(program, "framePixel");
+  const travel = gl.getUniformLocation(program, "travelPerFrame");
+  let previousDistance;
+  let exposure = 0;
   return (state, time) => {
     const phone = portrait.matches;
     const ratio = phone ? Math.min(3,Math.max(2,window.devicePixelRatio))
@@ -609,6 +639,11 @@ void main() {
     gl.uniform4fv(slideUniform,displays.map((item,i)=>initialSlots[i]+item.slide));
     if (transition) gl.uniform3f(changeUniform,transition.item.index,transition.target,transition.phase);
     else gl.uniform3f(changeUniform,-1,0,0);
+    gl.uniform2f(framePixel,1 / width,1 / height);
+    const movement = previousDistance == null ? 0 : Math.abs(state.distance - previousDistance);
+    previousDistance = state.distance;
+    exposure = movement === 0 ? 0 : .62 * exposure + .38 * Math.min(.25, movement);
+    gl.uniform1f(travel,exposure);
     gl.uniform1f(camera, state.distance);
     gl.uniform1f(phase, time);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -650,10 +685,10 @@ function placeTrain(state, sceneWidth) {
   const width = state.width * (phone ? 1.49 : 1);
   const ground = point.y + (phone ? .32 : .93) * width;
   const height = width * 2.20 / .89 * (phone ? 6 / 13 * 9 / 16 : 1);
-  train.style.width = (width / .674 * 100) + "%";
-  train.style.height = (height * 100) + "%";
-  train.style.left = "50%";
-  train.style.top = ((ground + height * .063) * 100) + "%";
+  // Scale about the horizon without rounding the train to layout pixels.
+  const scale = state.width / .211;
+  const y = (ground - point.y) / height - .937;
+  train.style.transform = "translate3d(-50%," + y * scale * 100 + "%,0) scale(" + scale + ")";
   const silver = smooth(academicZ - 3, academicZ - .2, state.distance);
   train.style.filter = "brightness(" + mix(.9, .46, inTunnel) + ") contrast(1.05) saturate(" + (1 - .46 * silver) + ")";
   led.style.left = "50%";
@@ -756,13 +791,10 @@ async function start() {
   });
   updateControls();
 
-  // Drive both layers from distance so a paused or reversed scroll always
-  // reproduces the same exposure. The train sits in front of the fade.
+  // Blackout is tied to distance, including when the visitor reverses.
   function exposeEntrance(z) {
-    const cloud = smooth(.25,1.16,z) * (1-smooth(1.16,2.5,z));
-    const dark = smooth(1.16,2.50,z) * (1-smooth(2.50,3.47,z));
-    shade.style.setProperty("--daylight",reduced.matches ? 0 : cloud);
-    shade.style.setProperty("--darkness",dark * .965);
+    const dark = smooth(.32,2.48,z) * (1 - smooth(2.5,3.47,z));
+    shade.style.opacity = dark;
   }
 
   function paint(time) {
@@ -817,12 +849,12 @@ async function start() {
   function frame(time) {
     pending = false;
     // Gentle wheel damping with a speed limit even on a page-sized scroll.
-    const elapsed = Math.max(1, Math.min(50, time - lastFrame));
+    const elapsed = Math.min(34, Math.max(1, time - lastFrame));
     lastFrame = time;
     if (target !== progress) {
       const gap = target - progress;
       const speed = .00075 - .00044 * smooth(.30,.35,progress) * (1-smooth(.53,.57,progress));
-      const step = Math.min(Math.abs(gap) * (1 - Math.exp(-elapsed / 76)), elapsed * speed);
+      const step = elapsed * speed * Math.tanh(Math.abs(gap) * (1 - Math.exp(-elapsed / 90)) / (elapsed * speed));
       progress += Math.sign(gap) * step;
       if (reduced.matches || Math.abs(target - progress) < .00002) progress = target;
       paint(time);
@@ -845,12 +877,13 @@ async function start() {
   function resize() {
     range = Math.max(1, journey.offsetHeight - window.innerHeight);
     sceneWidth = scene.clientWidth;
-    progress = target = clamp(window.scrollY / range);
+    target = clamp(window.scrollY / range);
+    if (!state || reduced.matches) progress = target;
     paint(performance.now());
     requestFrame();
   }
 
-  // Suspend the canvas, displays and music when viewing the portfolio below.
+  // Suspend motion and music whenever the scene is offscreen.
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {
       if (offscreen === !entry.isIntersecting) return;
