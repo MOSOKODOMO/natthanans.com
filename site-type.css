@@ -1,0 +1,70 @@
+/* Shared portfolio type and colour. Load after each page's layout rules. */
+:root {
+  --type: Arial, Helvetica, sans-serif;
+  --canvas: #100f0e;
+  --text: #faf6ec;
+  --accent: #e5c297;
+  --rule: #ffffff2b;
+  --secondary: #c3beb6;
+  --edge: clamp(20px, 3.6vw, 70px);
+  --blue: var(--accent);
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #78736d var(--canvas);
+}
+html, body, button, input, select, textarea, h1, h2, h3, em,
+.wordmark, .label, dt, dd, dd span, small, footer, .filter-bar, .card-heading > span,
+.card-sub, .card-note, .work-title p, .links a, #about p,
+.journey, .chapter, .cue, .train-display {
+  font-family: var(--type);
+}
+h1, h2, h3, .card-heading h2, #headline {
+  font-weight: 400;
+  letter-spacing: -.042em;
+}
+h1 em, h2 em { font-style: normal; letter-spacing: inherit; }
+header .wordmark {
+  font-weight: 600;
+  font-size: clamp(.72rem, 1.25vw, 1.2rem);
+  letter-spacing: .31em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+header nav, .header nav, .site-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 52px);
+  font: 400 clamp(.92rem, 1.28vw, 1.12rem)/1.35 var(--type);
+}
+header a:hover, header a:focus-visible, header a[aria-current],
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+.skip-link { color: var(--canvas); background: var(--accent); }
+.label, dt, small, .eyebrow, .chapter, .card-heading > span {
+  font-weight: 600;
+}
+.cue { font-style: normal; letter-spacing: .01em; }
+.train-display { font-variant-numeric: tabular-nums; }
+.details { container-type: inline-size; }
+.details h1 {
+  font-size: min(10.2cqw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: -.048em;
+}
+.links a {
+  font-size: clamp(1rem, 1.32vw, 1.16rem);
+  letter-spacing: -.01em;
+  line-height: 1.4;
+}
+.links { justify-content: flex-start; gap: 10px clamp(22px, 3.2vw, 48px); }
+#about p { color: #d4d0c9; }
+@media (max-width: 760px) {
+  header .wordmark { font-size: clamp(.56rem, 2.7vw, 1.1rem); letter-spacing: .2em; }
+  header nav, .header nav, .site-header nav {
+    gap: 3.25vw;
+    font-size: clamp(.8rem, 3.7vw, 1.05rem);
+  }
+  .links a { font-size: clamp(.875rem, 3.7vw, 1.04rem); }
+}
+@media (max-width: 370px) {
+  .links { gap: 8px 15px; }
+}

@@ -68,23 +68,24 @@ function setCaption(display, slide) {
   display.label = label;
   display.link.setAttribute("aria-label", label + " — " + program + ", " + location + ", " + date);
   display.link.href = "project-" + key + ".html";
-  display.link.firstElementChild.textContent = label;
-  display.panel.setAttribute("aria-label", "Next image on " + (display.right ? "right" : "left") + " screen. Showing " + label);
+  display.next.setAttribute("aria-label", "Next image on " + (display.right ? "right" : "left") + " screen. Showing " + label);
   if (scene.classList.contains("still-mode")) {
-    display.panel.style.setProperty("--poster-art", 'url("' + art[imageKey] + '")');
+    display.link.style.setProperty("--poster-art", 'url("' + art[imageKey] + '")');
   }
 }
 const displays = reels.map((reel, index) => {
-  const panel = document.createElement("button");
+  const bay = document.createElement("div");
   const link = document.createElement("a");
-  panel.className = "screen";
-  panel.type = "button";
-  panel.title = "Next image";
-  panel.hidden = link.hidden = true;
-  link.className = "project";
-  link.append(document.createElement("span"));
-  projects.append(panel, link);
-  const item = { panel, link, reel, index, slide: 0, pair: Math.floor(index / 2), right: index % 2 === 1 };
+  const next = document.createElement("button");
+  bay.className = "screen-bay" + (index % 2 ? " right" : "");
+  bay.hidden = true;
+  link.className = "screen";
+  next.type = "button";
+  next.className = "screen-next";
+  next.title = "Next image";
+  bay.append(link, next);
+  projects.append(bay);
+  const item = { bay, link, next, reel, index, slide: 0, pair: Math.floor(index / 2), right: index % 2 === 1 };
   setCaption(item, 0);
   return item;
 });
@@ -714,9 +715,9 @@ void main() {
   };
 }
 
-// Keep the DOM labels on the same gallery planes as the illuminated windows.
-function placeLabels(state) {
-  for (const { pair, right, link, panel } of displays) {
+// Align the interactive areas with the moving station windows.
+function placeScreens(state) {
+  for (const { pair, right, bay } of displays) {
     const travel = state.distance - exhibitPositions[pair];
     const near = portrait.matches ? .181 : .183;
     const position = .5 - near;
@@ -727,19 +728,13 @@ function placeLabels(state) {
       : 1 / Math.max(.1, 1 - travel * position / .43);
     const margin = .5 - scale * position;
     const opacity = smooth(-.32, -.05, travel) * smooth(.038, .14, margin);
-    panel.disabled = Math.abs(travel) >= .125;
-    link.hidden = panel.hidden = opacity <= 0;
-    if (link.hidden) continue;
-    const left = (right ? 1 - margin : margin) * 100 + "%";
-    link.style.left = left;
-    link.style.opacity = opacity;
-    link.style.top = ((point.y + (portrait.matches ? .022 : .109) * scale) * 100) + "%";
-    link.style.setProperty("--wall-scale", scale);
-    const phone = portrait.matches;
-    panel.style.left = left;
-    panel.style.top = (point.y - (phone ? .040 : .097) * scale) * 100 + "%";
-    panel.style.setProperty("--panel-scale",scale);
-    panel.style.opacity = opacity;
+    bay.inert = Math.abs(travel) >= .125;
+    bay.hidden = opacity <= 0;
+    if (bay.hidden) continue;
+    bay.style.left = (right ? 1 - margin : margin) * 100 + "%";
+    bay.style.top = (point.y - (portrait.matches ? .040 : .097) * scale) * 100 + "%";
+    bay.style.setProperty("--panel-scale", scale);
+    bay.style.opacity = opacity;
   }
 }
 
@@ -796,7 +791,7 @@ async function start() {
       const glow = document.createElement("span");
       glow.className = "spill";
       glow.setAttribute("aria-hidden","true");
-      item.panel.append(glow);
+      item.link.append(glow);
       setCaption(item,0);
     }
   }
@@ -827,7 +822,7 @@ async function start() {
     const {item, to} = transition;
     item.slide = to;
     setCaption(item,to);
-    item.panel.classList.remove("switching");
+    item.link.classList.remove("switching");
     transition = null;
     updateDestination(state);
   }
@@ -841,7 +836,7 @@ async function start() {
       finishChange();
       paint(performance.now());
     } else {
-      item.panel.classList.add("switching");
+      item.link.classList.add("switching");
       requestFrame();
     }
     scheduleChange();
@@ -854,7 +849,7 @@ async function start() {
     marquee.style.animationPlayState = paused ? "paused" : "running";
     scheduleChange();
   }
-  for (const item of displays) item.panel.addEventListener("click",()=>advance(item));
+  for (const item of displays) item.next.addEventListener("click",()=>advance(item));
   pause.addEventListener("click",()=>{
     paused = !paused;
     updateControls();
@@ -889,7 +884,7 @@ async function start() {
     }
     if (draw) {
       draw(state, reduced.matches ? 0 : time * .001);
-      placeLabels(state);
+      placeScreens(state);
     } else {
       // Browsers without WebGL use the same three camera
       // views, with the train and destination display kept independent.
@@ -902,7 +897,7 @@ async function start() {
       const nearStation = 1 - smooth(.10,.58,Math.abs(state.distance - exhibitPositions[state.stop]));
       projects.style.opacity = nearStation;
       projects.inert = nearStation < .25;
-      placeLabels({ distance: tunnel ? tunnelStart : exhibitPositions[state.stop] });
+      placeScreens({ distance: tunnel ? tunnelStart : exhibitPositions[state.stop] });
     }
     placeTrain(state, sceneWidth);
     updateDestination(state);

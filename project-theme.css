@@ -1,0 +1,139 @@
+/* Warm dark surfaces for the ten project pages. */
+:root {
+  --paper: var(--canvas);
+  --ink: var(--text);
+  --line: var(--rule);
+  --muted: var(--secondary);
+  --gutter: var(--edge);
+  --surface: #191715;
+  background: var(--canvas);
+}
+.site-header {
+  height: auto;
+  margin-inline: var(--edge);
+  padding: calc(env(safe-area-inset-top) + clamp(18px, 3.25vh, 44px)) 0;
+}
+.site-header [aria-current=page]::after { display: none; }
+.project-heading { padding-block: clamp(36px, 6.5vh, 84px) clamp(26px, 4.3vh, 50px); }
+.breadcrumb, .project-metadata dt, .eyebrow, .contact > .eyebrow,
+.project-edge-kicker {
+  color: var(--accent);
+  text-transform: uppercase;
+  font: 600 .68rem/1.45 var(--type);
+  letter-spacing: .16em;
+}
+.breadcrumb:hover { color: var(--text); }
+.project-title { margin-top: clamp(18px, 2.7vh, 34px); }
+.project-title h1 {
+  color: var(--text);
+  max-width: 17ch;
+  font-size: clamp(3rem, 6vw, 6.2rem);
+  line-height: 1.01;
+  text-wrap: balance;
+}
+.project-title > p {
+  color: var(--secondary);
+  font-size: clamp(1rem, 1.32vw, 1.24rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.project-metadata { margin-top: clamp(24px, 4.6vh, 54px); }
+.project-metadata dt { font-size: .62rem; }
+.project-metadata dd {
+  margin-top: 7px;
+  font-size: .92rem;
+  line-height: 1.55;
+  color: #e1dcd4;
+}
+.project-nav {
+  background: #100f0ef2;
+  color: var(--secondary);
+}
+.project-nav > span { color: var(--text); }
+.project-nav a:hover, .project-nav a:focus-visible { color: var(--accent); }
+
+/* Gallery controls use light-on-dark ink independently of the old page palette. */
+.render-sequence {
+  --paper: var(--text);
+  --ink: var(--canvas);
+}
+.rs-captions figcaption strong, .rs-frame figcaption strong { color: var(--text); }
+.is-active .rs-skip:hover, .is-active .rs-skip:focus-visible {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--canvas);
+}
+
+/* Leave source plans, diagram layers, motion studies and photographs unfiltered. */
+.project-drawings, .visitor-sections, .visitor-plans, .forest-plan, .forest-sections,
+.nile-studies, .nile-plans, .urban-page .urban-studies, .community-vision,
+.community-phases, .community-experience, .community-final-plans, .cam-middle-brighton,
+.north-page #massing, .north-explode, .cam-explode, .north-plans {
+  background-color: var(--canvas);
+}
+.section-top > p, .section-side p { color: var(--secondary); }
+.drawing-panels [role=tabpanel] > .drawing-button {
+  background: transparent;
+}
+.zoom-label {
+  color: var(--text);
+  background: #100f0ef2;
+}
+.drawing-tabs [aria-selected=true] { color: var(--accent); }
+.north-page, .cam-page {
+  --north-rust: var(--accent);
+  --cam-rust: var(--accent);
+  --north-sage: #b6c7a7;
+  --cam-sage: #b6c7a7;
+}
+:is(.north-level-list, .cam-level-list) li {
+  border-color: var(--rule);
+  color: var(--secondary);
+}
+:is(.north-level-list, .cam-level-list) li span { color: #a9a49c; }
+:is(.north-level-list, .cam-level-list) li.is-revealed { color: var(--text); }
+:is(.north-level-list, .cam-level-list) li.is-lifting { color: var(--accent); }
+
+/* Keep the adjacent-project previews legible without bleaching the artwork. */
+.project-edge-nav::before, .project-edge-nav::after { content: none; }
+.project-edge-trigger, .project-edge-preview {
+  background: #191715f2;
+  border-color: var(--rule);
+  color: var(--text);
+}
+.project-edge-trigger:is(:hover,[aria-expanded=true]) {
+  color: var(--accent);
+  background: #25211e;
+}
+.project-edge-visit { color: var(--accent); }
+.contact {
+  border-top: 1px solid var(--rule);
+  background: var(--canvas);
+  color: var(--text);
+}
+.contact h2 em { color: var(--accent); }
+.contact-bottom p, .footer-line { color: var(--secondary); }
+.email { border-color: #e5c29788; }
+.footer-line { border-color: var(--rule); font-size: .78rem; }
+@media (max-width: 960px) {
+  .project-edge-nav { background: transparent; }
+  .project-edge-trigger { background: #100f0ef2; }
+  .footer-line { flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .site-header { padding: calc(env(safe-area-inset-top) + 3.2svh) 0 22px; }
+  .project-heading { padding-block: 30px; }
+  .project-title { display: block; }
+  .project-title h1 {
+    font-size: clamp(2.25rem, 10.4vw, 3.8rem);
+    overflow-wrap: anywhere;
+  }
+  .project-title > p { margin-top: 14px; }
+  .project-metadata { row-gap: 20px; column-gap: 16px; }
+  .project-metadata dd { font-size: .85rem; }
+  .project-nav { gap: 16px; overflow-x: auto; white-space: nowrap; }
+  .contact h2 { font-size: clamp(2.45rem, 11vw, 4rem); }
+  .contact-bottom .email { font-size: min(5.6vw, 1.25rem); }
+  .footer-line { font-size: .72rem; }
+}
